@@ -12,7 +12,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   512 px) into `art/pbill-android.png`
 - CI: every push to `main` updates the "Development build" pre-release
   (`dev-build` tag) with the latest APK, downloadable under a fixed name
-  (`pbill-dev.apk`)
+  (`pbill-dev.apk`); its text is the `[Unreleased]` section of the CHANGELOG
 
 ### Changed
 

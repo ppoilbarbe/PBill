@@ -4,9 +4,9 @@
 # with the APK, whose text is the CHANGELOG.md section of the version
 # (tools/extract_changelog.py).
 # On a push to main only, also updates the rolling "Development build"
-# pre-release: the dev-build tag is moved to the pushed commit and the APK is
+# pre-release: the dev-build tag is moved to the pushed commit, the APK is
 # replaced, published under a fixed name (pbill-dev.apk) for a stable
-# download URL.
+# download URL, and the text gets the [Unreleased] section of CHANGELOG.md.
 #
 # The APK is signed when the repository secrets are available (not on pull
 # requests from forks), otherwise left unsigned:
@@ -127,20 +127,32 @@ jobs:
           git tag -f dev-build "$GITHUB_SHA"
           git push -f origin refs/tags/dev-build
 
+      - name: Extract the [Unreleased] changelog section
+        id: changelog
+        run: python3 tools/extract_changelog.py Unreleased
+
       - name: Update the Development build release
         env:
           GH_TOKEN: ${{ github.token }}
+          CHANGES: ${{ steps.changelog.outputs.body }}
         run: |
           # Fixed asset name: stable download URL across versions
           apks=(dist/pbill-*.apk)
           [ ${#apks[@]} -eq 1 ] || { echo "::error::expected one APK, got: ${apks[*]}"; exit 1; }
           cp "${apks[0]}" dist/pbill-dev.apk
-          notes="Development build of commit ${GITHUB_SHA::7}, not a stable release."
+          notes="$RUNNER_TEMP/notes.md"
+          {
+            echo "Development build of commit ${GITHUB_SHA::7}, not a stable release."
+            echo
+            echo "## Changes since the last release"
+            echo
+            printf '%s\n' "$CHANGES"
+          } > "$notes"
           if gh release view dev-build >/dev/null 2>&1; then
             gh release edit dev-build --title "Development build" \
-              --prerelease --latest=false --notes "$notes"
+              --prerelease --latest=false --notes-file "$notes"
             gh release upload dev-build dist/pbill-dev.apk --clobber
           else
             gh release create dev-build dist/pbill-dev.apk --verify-tag \
-              --title "Development build" --prerelease --latest=false --notes "$notes"
+              --title "Development build" --prerelease --latest=false --notes-file "$notes"
           fi

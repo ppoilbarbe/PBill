@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Extract the release body for the current git tag from CHANGELOG.md.
 
+The section may also be ``[Unreleased]`` (argument ``Unreleased``), for the
+rolling development build.
+
 Expected format (Keep a Changelog — https://keepachangelog.com/):
 
     ## [1.2.3] - 2025-04-23
@@ -14,6 +17,9 @@ by a subsequent ``softprops/action-gh-release`` step.  When run locally
 Usage:
     python3 tools/extract_changelog.py        # in CI (GITHUB_REF_NAME set)
     python3 tools/extract_changelog.py v1.2.3 # local test
+    python3 tools/extract_changelog.py Unreleased
+
+An explicit argument takes precedence over GITHUB_REF_NAME.
 """
 
 import os
@@ -29,14 +35,13 @@ def extract(content: str, version: str) -> str:
 
 
 def main() -> None:
-    tag = os.environ.get("GITHUB_REF_NAME") or (
-        sys.argv[1] if len(sys.argv) > 1 else ""
-    )
+    tag = sys.argv[1] if len(sys.argv) > 1 else os.environ.get("GITHUB_REF_NAME", "")
     if not tag:
         print("error: provide a tag via GITHUB_REF_NAME or argv[1]", file=sys.stderr)
         sys.exit(1)
 
-    version = tag.lstrip("v")
+    unreleased = tag.lower() == "unreleased"
+    version = "Unreleased" if unreleased else tag.lstrip("v")
 
     try:
         with open("CHANGELOG.md", encoding="utf-8") as f:
@@ -47,7 +52,7 @@ def main() -> None:
 
     if not body:
         print(f"warning: no CHANGELOG.md entry found for [{version}]", file=sys.stderr)
-        body = f"Release {tag}."
+        body = "No unreleased changes." if unreleased else f"Release {tag}."
 
     github_output = os.environ.get("GITHUB_OUTPUT", "")
     if github_output:
