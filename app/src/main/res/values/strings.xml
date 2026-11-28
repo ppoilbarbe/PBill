@@ -136,6 +136,8 @@
     <string name="settings_default_currency_help">Suggested when creating a new tab.</string>
     <string name="settings_reopen_last">Reopen the last tab</string>
     <string name="settings_reopen_last_help">When PBill starts, show the last tab you opened, unless it was deleted.</string>
+    <string name="settings_pdf_icons">Category icons in the PDF report</string>
+    <string name="settings_pdf_icons_help">Shows the icon of the category at the start of each expense title.</string>
     <string name="settings_backup">Backup</string>
     <string name="settings_export">Export the tabs</string>
     <string name="settings_export_help">Saves every tab to a JSON file, in Downloads by default. The file is kept even if PBill is uninstalled.</string>

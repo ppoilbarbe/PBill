@@ -164,6 +164,8 @@
     <string name="settings_default_currency_help">Proposée à la création d’une ardoise.</string>
     <string name="settings_reopen_last">Rouvrir la dernière ardoise</string>
     <string name="settings_reopen_last_help">Au lancement, PBill affiche la dernière ardoise ouverte, sauf si elle a été supprimée.</string>
+    <string name="settings_pdf_icons">Icônes des catégories dans le rapport PDF</string>
+    <string name="settings_pdf_icons_help">Affiche l’icône de la catégorie au début du titre de chaque dépense.</string>
     <!-- ==AUTO== Automatically translated -->
     <string name="settings_backup">Sauvegarde</string>
     <!-- ==AUTO== Automatically translated -->

@@ -1,20 +1,26 @@
 package net.cardolan.pbill.report
 
 import android.content.Context
+import android.graphics.Bitmap
+import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
+import android.graphics.RectF
 import android.graphics.Typeface
 import android.graphics.pdf.PdfDocument
 import android.net.Uri
 import android.text.TextPaint
 import android.text.TextUtils
+import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
 import net.cardolan.pbill.R
 import net.cardolan.pbill.data.ExpenseKind
+import net.cardolan.pbill.domain.ExpenseCategory
 import net.cardolan.pbill.domain.Money
 import net.cardolan.pbill.domain.Weight
 import net.cardolan.pbill.ui.Dates
 import net.cardolan.pbill.ui.GroupUiState
+import net.cardolan.pbill.ui.iconRes
 import java.io.File
 import java.time.LocalDate
 
@@ -23,8 +29,14 @@ object PdfReport {
 
     private const val REPORTS_DIR = "reports"
 
-    /** Writes the report into the cache and returns a URI that other apps can read. */
-    fun export(context: Context, state: GroupUiState): Uri {
+    /** Side, in pixels, of the bitmaps embedded for the category icons: sharp once printed. */
+    private const val ICON_BITMAP_SIZE = 96
+
+    /**
+     * Writes the report into the cache and returns a URI that other apps can read.
+     * [categoryIcons]: the category icon is drawn at the start of each expense title.
+     */
+    fun export(context: Context, state: GroupUiState, categoryIcons: Boolean): Uri {
         val group = checkNotNull(state.group) { "group not loaded" }
         val dir = File(context.cacheDir, REPORTS_DIR)
         // Only the latest report is kept: older ones have already been shared
@@ -35,7 +47,7 @@ object PdfReport {
         file.outputStream().use { out ->
             val document = PdfDocument()
             try {
-                render(context, state, document)
+                render(context, state, document, categoryIcons)
                 document.writeTo(out)
             } finally {
                 document.close()
@@ -44,7 +56,7 @@ object PdfReport {
         return FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
     }
 
-    private fun render(context: Context, state: GroupUiState, document: PdfDocument) {
+    private fun render(context: Context, state: GroupUiState, document: PdfDocument, categoryIcons: Boolean) {
         val group = state.group!!
         val currency = group.currency
         fun money(value: Long) = Money.format(value, currency)
@@ -114,6 +126,7 @@ object PdfReport {
                 Column(str(R.string.expense_amount), 75f, alignRight = true),
             )
             w.header(columns)
+            val icons = mutableMapOf<ExpenseCategory, Bitmap?>()
             expenses.forEach { row ->
                 val participants = row.participants.joinToString(", ") { (member, weight) ->
                     if (weight == Weight.ONE) member.name else "${member.name} ×${Weight.format(weight)}"
@@ -127,6 +140,12 @@ object PdfReport {
                         participants,
                         money(row.expense.amountMinor),
                     ),
+                    icon = if (categoryIcons) {
+                        val category = ExpenseCategory.fromKey(row.expense.category)
+                        CellIcon(TITLE_COLUMN, icons.getOrPut(category) { iconBitmap(context, category) })
+                    } else {
+                        null
+                    },
                 )
             }
         }
@@ -158,7 +177,31 @@ object PdfReport {
         }
         w.close()
     }
+
+    /** Index of the title in the columns of the expenses table. */
+    private const val TITLE_COLUMN = 1
+
+    /**
+     * Category icon rendered into a bitmap: a vector drawable drawn straight on the PDF canvas
+     * would be rasterized at its size in points, hence blurred. Null for [ExpenseCategory.NONE].
+     */
+    private fun iconBitmap(context: Context, category: ExpenseCategory): Bitmap? {
+        val drawable = category.iconRes?.let { ContextCompat.getDrawable(context, it) } ?: return null
+        val bitmap = Bitmap.createBitmap(ICON_BITMAP_SIZE, ICON_BITMAP_SIZE, Bitmap.Config.ARGB_8888)
+        drawable.mutate().apply {
+            setTint(Color.DKGRAY)
+            setBounds(0, 0, ICON_BITMAP_SIZE, ICON_BITMAP_SIZE)
+            draw(Canvas(bitmap))
+        }
+        return bitmap
+    }
 }
+
+/**
+ * Icon drawn at the start of the cell of column [column], before its text. A null [bitmap]
+ * leaves the room empty, so that the texts of the column stay aligned.
+ */
+private class CellIcon(val column: Int, val bitmap: Bitmap?)
 
 private data class Column(val title: String, val width: Float, val alignRight: Boolean = false)
 
@@ -185,6 +228,8 @@ private class PageWriter(private val document: PdfDocument, private val footer: 
     val bold = paint(9.5f, bold = true)
     val small = paint(8f, color = Color.DKGRAY)
     private val headerBackground = Paint().apply { color = Color.rgb(0xE8, 0xF5, 0xE9) }
+    private val iconPaint = Paint().apply { isFilterBitmap = true }
+    private val iconGap = 3f
     private val rule = Paint().apply {
         color = Color.LTGRAY
         strokeWidth = 0.5f
@@ -264,21 +309,38 @@ private class PageWriter(private val document: PdfDocument, private val footer: 
         drawCells(columns, columns.map { it.title }, bold, h)
     }
 
-    fun row(columns: List<Column>, values: List<String>) {
+    fun row(columns: List<Column>, values: List<String>, icon: CellIcon? = null) {
         val h = lineHeight(normal) + 2 * cellPadding
         ensure(h)
-        drawCells(columns, values, normal, h)
+        drawCells(columns, values, normal, h, icon)
         canvas().drawLine(margin, y, margin + contentWidth, y, rule)
     }
 
-    private fun drawCells(columns: List<Column>, values: List<String>, p: TextPaint, height: Float) {
+    private fun drawCells(
+        columns: List<Column>,
+        values: List<String>,
+        p: TextPaint,
+        height: Float,
+        icon: CellIcon? = null,
+    ) {
         val c = canvas()
         var x = margin
         val baseline = y + cellPadding - p.ascent()
-        columns.zip(values).forEach { (column, value) ->
-            val available = column.width - 2 * cellPadding
+        columns.zip(values).forEachIndexed { index, (column, value) ->
+            // The icon is as tall as the text and centered on the row
+            val iconWidth = if (icon?.column == index) p.textSize + iconGap else 0f
+            icon?.bitmap?.takeIf { iconWidth > 0f }?.let { bitmap ->
+                val top = y + (height - p.textSize) / 2
+                val left = x + cellPadding
+                c.drawBitmap(bitmap, null, RectF(left, top, left + p.textSize, top + p.textSize), iconPaint)
+            }
+            val available = column.width - 2 * cellPadding - iconWidth
             val text = TextUtils.ellipsize(value, p, available, TextUtils.TruncateAt.END).toString()
-            val textX = if (column.alignRight) x + column.width - cellPadding - p.measureText(text) else x + cellPadding
+            val textX = if (column.alignRight) {
+                x + column.width - cellPadding - p.measureText(text)
+            } else {
+                x + cellPadding + iconWidth
+            }
             c.drawText(text, textX, baseline, p)
             x += column.width
         }

@@ -73,6 +73,7 @@ import net.cardolan.pbill.R
 import net.cardolan.pbill.data.ExpenseKind
 import net.cardolan.pbill.data.MemberEntity
 import net.cardolan.pbill.data.Repository
+import net.cardolan.pbill.data.Settings
 import net.cardolan.pbill.domain.ExpenseCategory
 import net.cardolan.pbill.domain.MemberNames
 import net.cardolan.pbill.domain.Money
@@ -90,6 +91,7 @@ private data class MemberDialogTarget(val member: MemberEntity?)
 @Composable
 fun GroupScreen(
     repository: Repository,
+    settings: Settings,
     groupId: String,
     onBack: () -> Unit,
     onEditExpense: (expenseId: String?, kind: String) -> Unit,
@@ -143,7 +145,7 @@ fun GroupScreen(
                         IconButton(onClick = action) { Icon(Icons.Default.Add, stringResource(label)) }
                     }
                     fun exportThen(action: (Context, Uri) -> Boolean) {
-                        viewModel.exportPdf(context) { uri ->
+                        viewModel.exportPdf(context, settings.pdfCategoryIcons.value) { uri ->
                             val error = when {
                                 uri == null -> R.string.pdf_error
                                 !action(context, uri) -> R.string.pdf_no_viewer

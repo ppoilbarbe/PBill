@@ -250,6 +250,10 @@
     <!-- ==AUTO== Automatically translated -->
     <string name="settings_reopen_last_help">Khi khởi động, PBill hiển thị sổ chi tiêu mở gần nhất, trừ khi sổ đã bị xóa.</string>
     <!-- ==AUTO== Automatically translated -->
+    <string name="settings_pdf_icons">Biểu tượng danh mục trong báo cáo PDF</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="settings_pdf_icons_help">Hiển thị biểu tượng của danh mục ở đầu tiêu đề mỗi khoản chi.</string>
+    <!-- ==AUTO== Automatically translated -->
     <string name="settings_backup">Sao lưu</string>
     <!-- ==AUTO== Automatically translated -->
     <string name="settings_export">Xuất các sổ chi tiêu</string>

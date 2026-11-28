@@ -47,7 +47,7 @@ val ExpenseCategory.labelRes: Int
 
 /** Icon drawable of a category; null for [ExpenseCategory.NONE], shown with the shopping cart. */
 @get:DrawableRes
-private val ExpenseCategory.iconRes: Int?
+val ExpenseCategory.iconRes: Int?
     get() = when (this) {
         ExpenseCategory.NONE -> null
         ExpenseCategory.GROCERIES -> R.drawable.ic_category_groceries

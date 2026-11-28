@@ -250,6 +250,10 @@
     <!-- ==AUTO== Automatically translated -->
     <string name="settings_reopen_last_help">Beim Start zeigt PBill die zuletzt geöffnete Abrechnung, sofern sie nicht gelöscht wurde.</string>
     <!-- ==AUTO== Automatically translated -->
+    <string name="settings_pdf_icons">Kategorie-Symbole im PDF-Bericht</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="settings_pdf_icons_help">Zeigt das Symbol der Kategorie am Anfang des Titels jeder Ausgabe.</string>
+    <!-- ==AUTO== Automatically translated -->
     <string name="settings_backup">Sicherung</string>
     <!-- ==AUTO== Automatically translated -->
     <string name="settings_export">Abrechnungen exportieren</string>

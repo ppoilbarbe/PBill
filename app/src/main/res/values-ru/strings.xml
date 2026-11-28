@@ -250,6 +250,10 @@
     <!-- ==AUTO== Automatically translated -->
     <string name="settings_reopen_last_help">При запуске PBill открывает последний открытый счёт, если он не был удалён.</string>
     <!-- ==AUTO== Automatically translated -->
+    <string name="settings_pdf_icons">Значки категорий в PDF-отчёте</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="settings_pdf_icons_help">Показывает значок категории в начале названия каждого расхода.</string>
+    <!-- ==AUTO== Automatically translated -->
     <string name="settings_backup">Резервная копия</string>
     <!-- ==AUTO== Automatically translated -->
     <string name="settings_export">Экспортировать счета</string>

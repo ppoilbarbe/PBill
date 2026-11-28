@@ -71,6 +71,7 @@ private val BACKUP_TYPES = arrayOf("application/json", "text/plain", "applicatio
 fun SettingsScreen(repository: Repository, settings: Settings, onBack: () -> Unit) {
     val defaultCurrency by settings.defaultCurrency.collectAsStateWithLifecycle()
     val reopenLastTab by settings.reopenLastTab.collectAsStateWithLifecycle()
+    val pdfCategoryIcons by settings.pdfCategoryIcons.collectAsStateWithLifecycle()
     val viewModel = rememberViewModel { SettingsViewModel(repository) }
     val result by viewModel.result.collectAsStateWithLifecycle()
     val context = LocalContext.current
@@ -123,6 +124,16 @@ fun SettingsScreen(repository: Repository, settings: Settings, onBack: () -> Uni
                 modifier = Modifier
                     .padding(top = 16.dp)
                     .toggleable(value = reopenLastTab, role = Role.Checkbox, onValueChange = settings::setReopenLastTab),
+            )
+            ListItem(
+                headlineContent = { Text(stringResource(R.string.settings_pdf_icons)) },
+                supportingContent = { Text(stringResource(R.string.settings_pdf_icons_help)) },
+                leadingContent = { Checkbox(checked = pdfCategoryIcons, onCheckedChange = null) },
+                modifier = Modifier.toggleable(
+                    value = pdfCategoryIcons,
+                    role = Role.Checkbox,
+                    onValueChange = settings::setPdfCategoryIcons,
+                ),
             )
             Text(
                 stringResource(R.string.settings_backup),

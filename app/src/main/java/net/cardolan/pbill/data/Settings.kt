@@ -13,6 +13,7 @@ class Settings(context: Context) {
     private val prefs = context.getSharedPreferences("settings", Context.MODE_PRIVATE)
     private val _defaultCurrency = MutableStateFlow(readDefaultCurrency())
     private val _reopenLastTab = MutableStateFlow(prefs.getBoolean(KEY_REOPEN_LAST_TAB, false))
+    private val _pdfCategoryIcons = MutableStateFlow(prefs.getBoolean(KEY_PDF_CATEGORY_ICONS, true))
 
     /** Currency suggested for a new tab: the chosen one, else the currency of the device region. */
     val defaultCurrency: StateFlow<String> = _defaultCurrency.asStateFlow()
@@ -28,6 +29,14 @@ class Settings(context: Context) {
     fun setReopenLastTab(value: Boolean) {
         prefs.edit { putBoolean(KEY_REOPEN_LAST_TAB, value) }
         _reopenLastTab.value = value
+    }
+
+    /** Whether the PDF report shows the category icon at the start of each expense title. */
+    val pdfCategoryIcons: StateFlow<Boolean> = _pdfCategoryIcons.asStateFlow()
+
+    fun setPdfCategoryIcons(value: Boolean) {
+        prefs.edit { putBoolean(KEY_PDF_CATEGORY_ICONS, value) }
+        _pdfCategoryIcons.value = value
     }
 
     /**
@@ -48,5 +57,6 @@ class Settings(context: Context) {
         const val KEY_DEFAULT_CURRENCY = "default_currency"
         const val KEY_REOPEN_LAST_TAB = "reopen_last_tab"
         const val KEY_LAST_TAB = "last_tab"
+        const val KEY_PDF_CATEGORY_ICONS = "pdf_category_icons"
     }
 }

@@ -133,13 +133,16 @@ class GroupViewModel(private val repository: Repository, private val groupId: St
         }
     }
 
-    /** Writes the PDF report off the main thread; [onResult] gets its shareable URI, or null on failure. */
-    fun exportPdf(context: Context, onResult: (Uri?) -> Unit) {
+    /**
+     * Writes the PDF report off the main thread, with the category icons when [categoryIcons];
+     * [onResult] gets its shareable URI, or null on failure.
+     */
+    fun exportPdf(context: Context, categoryIcons: Boolean, onResult: (Uri?) -> Unit) {
         val appContext = context.applicationContext
         val snapshot = state.value
         viewModelScope.launch {
             val uri = withContext(Dispatchers.IO) {
-                runCatching { PdfReport.export(appContext, snapshot) }
+                runCatching { PdfReport.export(appContext, snapshot, categoryIcons) }
                     .onFailure { Log.e(TAG, "PDF export failed", it) }
                     .getOrNull()
             }

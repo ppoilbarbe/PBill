@@ -57,6 +57,7 @@ fun PBillNavHost(repository: Repository, settings: Settings) {
             LaunchedEffect(groupId) { settings.setLastTab(groupId) }
             GroupScreen(
                 repository = repository,
+                settings = settings,
                 groupId = groupId,
                 onBack = { navController.popBackStack(ROUTE_GROUPS, inclusive = false) },
                 onEditExpense = { expenseId, kind ->

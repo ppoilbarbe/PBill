@@ -250,6 +250,10 @@
     <!-- ==AUTO== Automatically translated -->
     <string name="settings_reopen_last_help">Al iniciarse, PBill muestra la última cuenta abierta, salvo si se ha eliminado.</string>
     <!-- ==AUTO== Automatically translated -->
+    <string name="settings_pdf_icons">Iconos de categoría en el informe PDF</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="settings_pdf_icons_help">Muestra el icono de la categoría al principio del título de cada gasto.</string>
+    <!-- ==AUTO== Automatically translated -->
     <string name="settings_backup">Copia de seguridad</string>
     <!-- ==AUTO== Automatically translated -->
     <string name="settings_export">Exportar las cuentas</string>
