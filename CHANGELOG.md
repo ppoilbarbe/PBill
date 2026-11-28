@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+
+- CI: Gradle distribution, plugins and dependencies cached between runs
+  (`gradle/actions/setup-gradle`), so that a Maven repository hiccup no
+  longer fails the build of a tag
+- CI: the text of the "Development build" pre-release gives the build date
+  (GitHub keeps showing the date of its first publication)
+
 ## [0.4.0] - 2026-11-28
 
 ### Added

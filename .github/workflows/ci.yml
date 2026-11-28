@@ -39,6 +39,16 @@ jobs:
       - name: Install the JDK and the Android SDK
         run: make tools-jdk tools-sdk
 
+      # Caches the Gradle distribution, plugins and dependencies between runs:
+      # fewer downloads, hence fewer failures when a Maven repository hiccups.
+      # The cache is written by the runs of main only, the others read it (tags
+      # included). "basic": open-source GitHub Actions cache, not the default
+      # commercial caching service.
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-provider: basic
+
       - name: Unit tests
         run: make test
 
@@ -142,12 +152,14 @@ jobs:
           cp "${apks[0]}" dist/pbill-dev.apk
           notes="$RUNNER_TEMP/notes.md"
           {
-            echo "Development build of commit ${GITHUB_SHA::7}, not a stable release."
+            echo "Development build of commit ${GITHUB_SHA::7} ($(date -u '+%Y-%m-%d %H:%M UTC')), not a stable release."
             echo
             echo "## Changes since the last release"
             echo
             printf '%s\n' "$CHANGES"
           } > "$notes"
+          # Edited, not recreated (no notification on every push): GitHub keeps
+          # showing the date of the first publication, the text gives the build date
           if gh release view dev-build >/dev/null 2>&1; then
             gh release edit dev-build --title "Development build" \
               --prerelease --latest=false --notes-file "$notes"
