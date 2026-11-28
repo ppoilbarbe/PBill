@@ -2,8 +2,10 @@ package net.cardolan.pbill.data
 
 import android.database.sqlite.SQLiteConstraintException
 import kotlinx.coroutines.flow.Flow
+import net.cardolan.pbill.domain.ExchangeRate
 import net.cardolan.pbill.domain.MemberNames
 import net.cardolan.pbill.domain.Money
+import net.cardolan.pbill.domain.TabCurrencies
 import java.util.UUID
 
 class Repository(private val dao: PBillDao) {
@@ -22,15 +24,24 @@ class Repository(private val dao: PBillDao) {
         return expense to dao.getShares(id)
     }
 
-    suspend fun createGroup(name: String, currency: String): String {
+    suspend fun createGroup(name: String, currencies: TabCurrencies): String {
         val id = newId()
-        dao.upsertGroup(GroupEntity(id, name, currency, now()))
+        dao.upsertGroup(
+            GroupEntity(id, name, currencies.payment, now(), currencies.members, storedRate(currencies)),
+        )
         return id
     }
 
-    /** Renames a group and changes its currency; amounts keep their value, rescaled to the new minor unit. */
-    suspend fun updateGroup(id: String, name: String, currency: String) =
-        dao.updateGroup(id, name, currency, Money::rescale)
+    /**
+     * Renames a group and changes its currencies; amounts keep their value, rescaled to the
+     * minor unit of the new payment currency (the exchange rate does not change them).
+     */
+    suspend fun updateGroup(id: String, name: String, currencies: TabCurrencies) =
+        dao.updateGroup(id, name, currencies.payment, currencies.members, storedRate(currencies), Money::rescale)
+
+    /** The rate is meaningless, hence reset to 1, when both currencies are the same. */
+    private fun storedRate(currencies: TabCurrencies): String =
+        if (currencies.isSingle) "1" else ExchangeRate.toStorage(currencies.rate)
 
     suspend fun deleteGroup(id: String) = dao.deleteGroup(id)
 

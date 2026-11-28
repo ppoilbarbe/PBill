@@ -46,7 +46,15 @@
     <!-- ==AUTO== Automatically translated -->
     <string name="group_name">Tên sổ chi tiêu</string>
     <!-- ==AUTO== Automatically translated -->
-    <string name="group_currency">Tiền tệ</string>
+    <string name="group_payment_currency">Tiền tệ thanh toán</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="group_member_currency">Tiền tệ của người tham gia</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="group_member_currency_help">Tiền tệ của người tham gia: số tiền cũng được hiển thị bằng tiền tệ này.</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="group_exchange_rate">Tỷ giá</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="group_exchange_rate_help">Thay đổi một giá trị sẽ cập nhật giá trị kia. Số tiền vẫn được lưu bằng tiền tệ thanh toán: đổi tỷ giá không làm mất dữ liệu.</string>
     <!-- ==AUTO== Automatically translated -->
     <string name="group_delete_title">Xóa sổ chi tiêu này?</string>
     <!-- ==AUTO== Automatically translated -->
@@ -144,6 +152,12 @@
     <!-- ==AUTO== Automatically translated -->
     <string name="transfer_to">Đến</string>
     <!-- ==AUTO== Automatically translated -->
+    <string name="transfer_currency">Tiền tệ của khoản hoàn tiền</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="transfer_currency_members">%1$s (người tham gia)</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="transfer_currency_payment">%1$s (thanh toán)</string>
+    <!-- ==AUTO== Automatically translated -->
     <string name="expense_date">Ngày: %1$s</string>
     <!-- ==AUTO== Automatically translated -->
     <string name="expense_category">Danh mục</string>
@@ -212,6 +226,8 @@
     <!-- ==AUTO== Automatically translated -->
     <string name="pdf_subtitle">Tạo ngày %1$s · Tiền tệ %2$s</string>
     <!-- ==AUTO== Automatically translated -->
+    <string name="pdf_exchange_rate">Thanh toán bằng %1$s, người tham gia dùng %2$s: 1 %1$s = %3$s %2$s</string>
+    <!-- ==AUTO== Automatically translated -->
     <string name="pdf_section_summary">Tổng hợp theo thành viên</string>
     <!-- ==AUTO== Automatically translated -->
     <string name="pdf_section_remaining">Khoản hoàn trả còn lại</string>
@@ -242,9 +258,9 @@
     <!-- ==AUTO== Automatically translated -->
     <string name="action_about">Giới thiệu</string>
     <!-- ==AUTO== Automatically translated -->
-    <string name="settings_default_currency">Tiền tệ mặc định</string>
+    <string name="settings_default_currency">Tiền tệ mặc định của người tham gia</string>
     <!-- ==AUTO== Automatically translated -->
-    <string name="settings_default_currency_help">Được đề xuất khi tạo sổ chi tiêu mới.</string>
+    <string name="settings_default_currency_help">Được đề xuất cho người tham gia và các khoản thanh toán của sổ chi tiêu mới.</string>
     <!-- ==AUTO== Automatically translated -->
     <string name="settings_reopen_last">Mở lại sổ chi tiêu gần nhất</string>
     <!-- ==AUTO== Automatically translated -->
@@ -282,9 +298,9 @@
     <!-- ==AUTO== Automatically translated -->
     <string name="about_version">Phiên bản %1$s</string>
     <!-- ==AUTO== Automatically translated -->
-    <string name="about_description">Chia chi phí chung giữa bạn bè, với hệ số cho từng thành viên: một cặp đôi có thể tính là 2, một cặp đôi có con là 2,5…</string>
+    <string name="about_description">Chia chi phí (khi đi chơi, đi nghỉ…) với hệ số cho từng người, để họ trả cho nhiều người (2 cho một cặp đôi, 1,5 cho một người lớn đi cùng con) hoặc không trả gì (theo mặc định hoặc theo từng khoản chi). Thường được yêu cầu ở các ứng dụng cùng loại nhưng chưa bao giờ được thực hiện.</string>
     <!-- ==AUTO== Automatically translated -->
-    <string name="about_privacy">PBill không dùng tài khoản hay kết nối mạng, và không theo dõi bạn. Cũng không có thông báo: PBill không bao giờ làm phiền bạn.</string>
+    <string name="about_privacy">PBill đơn giản có chủ đích: không quảng cáo, không tài khoản, không kết nối mạng, không cần quyền đặc biệt, không theo dõi và không có gì chạy ngầm. Và PBill để bạn yên: không có thông báo nào.</string>
     <!-- ==AUTO== Automatically translated -->
     <string name="about_credits">Được phát triển với sự hỗ trợ của Claude Code.</string>
 </resources>

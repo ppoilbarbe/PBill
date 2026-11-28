@@ -2,7 +2,9 @@ package net.cardolan.pbill.ui
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -17,32 +19,47 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import net.cardolan.pbill.R
+import net.cardolan.pbill.domain.ExchangeRate
 import net.cardolan.pbill.domain.Money
+import net.cardolan.pbill.domain.TabCurrencies
 
 /**
- * Name and currency of a tab, to create one or to edit an existing one.
+ * Name and currencies of a tab, to create one or to edit an existing one: the currency of the
+ * payments, in which amounts are entered and stored, and the currency of the participants'
+ * money with its exchange rate. The rate is entered both ways (1 GBP = x EUR, 1 EUR = y GBP):
+ * changing one value updates the other.
  *
- * When editing ([hasAmounts] tells whether the tab holds amounts), changing the currency
- * shows that amounts are not converted, and that they get rounded when the new currency
- * has fewer decimals.
+ * When editing ([hasAmounts] tells whether the tab holds amounts), changing the payment
+ * currency shows that amounts are not converted, and that they get rounded when the new
+ * currency has fewer decimals.
  */
 @Composable
 fun GroupDialog(
     title: String,
     confirmLabel: String,
     initialName: String,
-    initialCurrency: String,
+    initialCurrencies: TabCurrencies,
     onDismiss: () -> Unit,
-    onConfirm: (name: String, currency: String) -> Unit,
+    onConfirm: (name: String, currencies: TabCurrencies) -> Unit,
     hasAmounts: Boolean = false,
 ) {
+    val initialRate = remember { ExchangeRate.toInput(initialCurrencies.rate) }
+    val initialInverse = remember { ExchangeRate.toInput(ExchangeRate.inverse(initialCurrencies.rate)) }
     var name by rememberSaveable { mutableStateOf(initialName) }
-    var currency by rememberSaveable { mutableStateOf(initialCurrency) }
+    var currency by rememberSaveable { mutableStateOf(initialCurrencies.payment) }
+    var memberCurrency by rememberSaveable { mutableStateOf(initialCurrencies.members) }
+    var rateText by rememberSaveable { mutableStateOf(initialRate) }
+    var inverseText by rememberSaveable { mutableStateOf(initialInverse) }
+    val single = currency == memberCurrency
+    val rate = ExchangeRate.parse(rateText)
+    val initialCurrency = initialCurrencies.payment
     val currencyChanged = hasAmounts && currency != initialCurrency
     val rounded = currencyChanged && Money.fractionDigits(currency) < Money.fractionDigits(initialCurrency)
-    val modified = name != initialName || currency != initialCurrency
+    val modified = name != initialName || currency != initialCurrency ||
+        memberCurrency != initialCurrencies.members || (!single && rateText != initialRate)
     var confirmDiscard by remember { mutableStateOf(false) }
 
     if (confirmDiscard) {
@@ -54,7 +71,7 @@ fun GroupDialog(
         onDismissRequest = { if (modified) confirmDiscard = true else onDismiss() },
         title = { Text(title) },
         text = {
-            Column {
+            Column(Modifier.verticalScroll(rememberScrollState())) {
                 OutlinedTextField(
                     value = name,
                     onValueChange = { name = it },
@@ -63,7 +80,7 @@ fun GroupDialog(
                     keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
                 )
                 CurrencyDropdown(
-                    label = stringResource(R.string.group_currency),
+                    label = stringResource(R.string.group_payment_currency),
                     selectedCode = currency,
                     onSelect = { currency = it },
                     modifier = Modifier.padding(top = 8.dp),
@@ -77,12 +94,62 @@ fun GroupDialog(
                         modifier = Modifier.padding(top = 8.dp),
                     )
                 }
+                CurrencyDropdown(
+                    label = stringResource(R.string.group_member_currency),
+                    selectedCode = memberCurrency,
+                    onSelect = { memberCurrency = it },
+                    modifier = Modifier.padding(top = 8.dp),
+                )
+                Text(
+                    stringResource(R.string.group_member_currency_help),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(top = 4.dp),
+                )
+                if (!single) {
+                    OutlinedTextField(
+                        value = rateText,
+                        onValueChange = { text ->
+                            rateText = text
+                            ExchangeRate.parse(text)?.let { inverseText = ExchangeRate.toInput(ExchangeRate.inverse(it)) }
+                        },
+                        label = { Text(stringResource(R.string.group_exchange_rate)) },
+                        prefix = { Text("1 $currency = ") },
+                        suffix = { Text(memberCurrency) },
+                        isError = rate == null,
+                        singleLine = true,
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                        modifier = Modifier.padding(top = 8.dp),
+                    )
+                    OutlinedTextField(
+                        value = inverseText,
+                        onValueChange = { text ->
+                            inverseText = text
+                            ExchangeRate.parse(text)?.let { rateText = ExchangeRate.toInput(ExchangeRate.inverse(it)) }
+                        },
+                        prefix = { Text("1 $memberCurrency = ") },
+                        suffix = { Text(currency) },
+                        isError = ExchangeRate.parse(inverseText) == null,
+                        singleLine = true,
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                        modifier = Modifier.padding(top = 8.dp),
+                    )
+                    Text(
+                        stringResource(R.string.group_exchange_rate_help),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(top = 4.dp),
+                    )
+                }
             }
         },
         confirmButton = {
             TextButton(
-                onClick = { onConfirm(name.trim(), currency) },
-                enabled = name.isNotBlank(),
+                onClick = {
+                    val currencies = if (single) TabCurrencies.single(currency) else TabCurrencies(currency, memberCurrency, rate!!)
+                    onConfirm(name.trim(), currencies)
+                },
+                enabled = name.isNotBlank() && (single || (rate != null && ExchangeRate.parse(inverseText) != null)),
             ) { Text(confirmLabel) }
         },
         dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) } },

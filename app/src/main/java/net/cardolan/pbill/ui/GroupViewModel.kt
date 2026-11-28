@@ -21,6 +21,7 @@ import net.cardolan.pbill.data.ShareEntity
 import net.cardolan.pbill.domain.Balances
 import net.cardolan.pbill.domain.Entry
 import net.cardolan.pbill.domain.MemberSummary
+import net.cardolan.pbill.domain.TabCurrencies
 import net.cardolan.pbill.domain.Weight
 import net.cardolan.pbill.report.PdfReport
 
@@ -69,10 +70,12 @@ class GroupViewModel(private val repository: Repository, private val groupId: St
     ): GroupUiState {
         val byId = members.associateBy { it.id }
         val sharesByExpense = shares.groupBy { it.expenseId }
+        val currencies = group?.currencies
         val entries = expenses.map { expense ->
             Entry(
                 payerId = expense.payerId,
-                amount = expense.amountMinor,
+                // Balances are in the payment currency, reimbursements are converted at the current rate
+                amount = currencies?.inPayment(expense.amountMinor, expense.inMemberCurrency) ?: expense.amountMinor,
                 shares = sharesByExpense[expense.id].orEmpty().associate { it.memberId to it.weight },
                 isTransfer = expense.kind == ExpenseKind.TRANSFER,
             )
@@ -113,8 +116,13 @@ class GroupViewModel(private val repository: Repository, private val groupId: St
         viewModelScope.launch { onResult(repository.deleteMember(member.id)) }
     }
 
-    /** Records a suggested reimbursement as a transfer. */
+    /**
+     * Records a suggested reimbursement as a transfer, in the participants' currency when it
+     * differs from the payment one (when the converted amount settles it exactly).
+     */
     fun recordSettlement(settlement: SettlementRow) {
+        val currencies = state.value.group?.currencies ?: return
+        val inMembers = if (currencies.isSingle) null else currencies.exactMembersAmount(settlement.amount)
         viewModelScope.launch {
             val id = Repository.newId()
             repository.saveExpense(
@@ -122,11 +130,12 @@ class GroupViewModel(private val repository: Repository, private val groupId: St
                     id = id,
                     groupId = groupId,
                     title = "",
-                    amountMinor = settlement.amount,
+                    amountMinor = inMembers ?: settlement.amount,
                     payerId = settlement.from.id,
                     date = Dates.todayUtcMillis(),
                     kind = ExpenseKind.TRANSFER,
                     createdAt = Repository.now(),
+                    inMemberCurrency = inMembers != null,
                 ),
                 listOf(ShareEntity(id, settlement.to.id, Weight.ONE)),
             )
@@ -150,8 +159,8 @@ class GroupViewModel(private val repository: Repository, private val groupId: St
         }
     }
 
-    fun updateGroup(name: String, currency: String) {
-        viewModelScope.launch { repository.updateGroup(groupId, name, currency) }
+    fun updateGroup(name: String, currencies: TabCurrencies) {
+        viewModelScope.launch { repository.updateGroup(groupId, name, currencies) }
     }
 
     fun deleteGroup() {

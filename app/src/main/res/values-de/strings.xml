@@ -46,7 +46,15 @@
     <!-- ==AUTO== Automatically translated -->
     <string name="group_name">Name der Abrechnung</string>
     <!-- ==AUTO== Automatically translated -->
-    <string name="group_currency">Währung</string>
+    <string name="group_payment_currency">Zahlungswährung</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="group_member_currency">Währung der Teilnehmer</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="group_member_currency_help">Währung des Geldes der Teilnehmer: Die Beträge werden auch darin angezeigt.</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="group_exchange_rate">Wechselkurs</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="group_exchange_rate_help">Wird ein Wert geändert, passt sich der andere an. Die Beträge bleiben in der Zahlungswährung: Eine Kursänderung geht ohne Verlust.</string>
     <!-- ==AUTO== Automatically translated -->
     <string name="group_delete_title">Diese Abrechnung löschen?</string>
     <!-- ==AUTO== Automatically translated -->
@@ -144,6 +152,12 @@
     <!-- ==AUTO== Automatically translated -->
     <string name="transfer_to">An</string>
     <!-- ==AUTO== Automatically translated -->
+    <string name="transfer_currency">Währung der Rückzahlung</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="transfer_currency_members">%1$s (Teilnehmer)</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="transfer_currency_payment">%1$s (Zahlungen)</string>
+    <!-- ==AUTO== Automatically translated -->
     <string name="expense_date">Datum: %1$s</string>
     <!-- ==AUTO== Automatically translated -->
     <string name="expense_category">Kategorie</string>
@@ -212,6 +226,8 @@
     <!-- ==AUTO== Automatically translated -->
     <string name="pdf_subtitle">Erstellt am %1$s · Währung %2$s</string>
     <!-- ==AUTO== Automatically translated -->
+    <string name="pdf_exchange_rate">Zahlungen in %1$s, Teilnehmer in %2$s: 1 %1$s = %3$s %2$s</string>
+    <!-- ==AUTO== Automatically translated -->
     <string name="pdf_section_summary">Übersicht pro Mitglied</string>
     <!-- ==AUTO== Automatically translated -->
     <string name="pdf_section_remaining">Ausstehende Rückzahlungen</string>
@@ -242,9 +258,9 @@
     <!-- ==AUTO== Automatically translated -->
     <string name="action_about">Über</string>
     <!-- ==AUTO== Automatically translated -->
-    <string name="settings_default_currency">Standardwährung</string>
+    <string name="settings_default_currency">Standardwährung der Teilnehmer</string>
     <!-- ==AUTO== Automatically translated -->
-    <string name="settings_default_currency_help">Wird beim Erstellen einer neuen Abrechnung vorgeschlagen.</string>
+    <string name="settings_default_currency_help">Wird für die Teilnehmer und die Zahlungen einer neuen Abrechnung vorgeschlagen.</string>
     <!-- ==AUTO== Automatically translated -->
     <string name="settings_reopen_last">Letzte Abrechnung wieder öffnen</string>
     <!-- ==AUTO== Automatically translated -->
@@ -284,9 +300,9 @@
     <!-- ==AUTO== Automatically translated -->
     <string name="about_version">Version %1$s</string>
     <!-- ==AUTO== Automatically translated -->
-    <string name="about_description">Teile gemeinsame Ausgaben unter Freunden, mit einem Gewicht pro Mitglied: Ein Paar kann als 2 zählen, ein Paar mit Kind als 2,5…</string>
+    <string name="about_description">Teile Ausgaben (bei Ausflügen, im Urlaub…) mit einem Gewicht pro Person, damit sie für mehrere zahlt (2 für ein Paar, 1,5 für einen Erwachsenen mit Kind) oder gar nichts (standardmäßig oder für einzelne Ausgaben). Bei anderen Apps dieser Art oft gewünscht, nie umgesetzt.</string>
     <!-- ==AUTO== Automatically translated -->
-    <string name="about_privacy">PBill nutzt weder ein Konto noch eine Netzwerkverbindung und verfolgt dich nicht. Auch keine Benachrichtigungen: PBill stört dich nie.</string>
+    <string name="about_privacy">PBill ist bewusst einfach: keine Werbung, kein Konto, keine Netzwerkverbindung, keine besondere Berechtigung, kein Tracking und nichts, was im Hintergrund läuft. Und es lässt dich in Ruhe: keine Benachrichtigungen.</string>
     <!-- ==AUTO== Automatically translated -->
     <string name="about_credits">Entwickelt mit Unterstützung von Claude Code.</string>
 </resources>

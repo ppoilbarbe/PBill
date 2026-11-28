@@ -15,8 +15,8 @@ import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
 import net.cardolan.pbill.R
 import net.cardolan.pbill.data.ExpenseKind
+import net.cardolan.pbill.domain.ExchangeRate
 import net.cardolan.pbill.domain.ExpenseCategory
-import net.cardolan.pbill.domain.Money
 import net.cardolan.pbill.domain.Weight
 import net.cardolan.pbill.ui.Dates
 import net.cardolan.pbill.ui.GroupUiState
@@ -59,14 +59,23 @@ object PdfReport {
     private fun render(context: Context, state: GroupUiState, document: PdfDocument, categoryIcons: Boolean) {
         val group = state.group!!
         val currency = group.currency
-        fun money(value: Long) = Money.format(value, currency)
+        val currencies = group.currencies
+        // In tables, the amount converted to the other currency goes on a second line
+        fun money(value: Long, inMembers: Boolean = false): String {
+            val (own, other) = currencies.amounts(value, inMembers)
+            return if (other == null) own else "$own\n$other"
+        }
         fun str(id: Int, vararg args: Any) = context.getString(id, *args)
 
         val w = PageWriter(document, footer = context.getString(R.string.app_name) + " · " + group.name)
 
         w.title(group.name)
         w.paragraph(str(R.string.pdf_subtitle, Dates.format(Dates.todayUtcMillis()), currency), w.small)
-        w.paragraph(str(R.string.total_spent, money(state.totalSpent)), w.bold)
+        if (!currencies.isSingle) {
+            val rate = ExchangeRate.toInput(currencies.rate)
+            w.paragraph(str(R.string.pdf_exchange_rate, currency, currencies.members, rate), w.small)
+        }
+        w.paragraph(str(R.string.total_spent, currencies.format(state.totalSpent)), w.bold)
 
         // Per-member totals
         w.section(str(R.string.pdf_section_summary))
@@ -170,7 +179,7 @@ object PdfReport {
                         Dates.format(row.expense.date),
                         row.payerName,
                         row.recipientName.orEmpty(),
-                        money(row.expense.amountMinor),
+                        money(row.expense.amountMinor, row.expense.inMemberCurrency),
                     ),
                 )
             }
@@ -309,8 +318,10 @@ private class PageWriter(private val document: PdfDocument, private val footer: 
         drawCells(columns, columns.map { it.title }, bold, h)
     }
 
+    /** A table row; a value may hold extra lines after a '\n', drawn smaller and in grey. */
     fun row(columns: List<Column>, values: List<String>, icon: CellIcon? = null) {
-        val h = lineHeight(normal) + 2 * cellPadding
+        val extraLines = values.maxOf { it.count { c -> c == '\n' } }
+        val h = lineHeight(normal) + extraLines * lineHeight(small) + 2 * cellPadding
         ensure(h)
         drawCells(columns, values, normal, h, icon)
         canvas().drawLine(margin, y, margin + contentWidth, y, rule)
@@ -327,21 +338,29 @@ private class PageWriter(private val document: PdfDocument, private val footer: 
         var x = margin
         val baseline = y + cellPadding - p.ascent()
         columns.zip(values).forEachIndexed { index, (column, value) ->
-            // The icon is as tall as the text and centered on the row
+            // The icon is as tall as the text and centered on the first line
             val iconWidth = if (icon?.column == index) p.textSize + iconGap else 0f
             icon?.bitmap?.takeIf { iconWidth > 0f }?.let { bitmap ->
-                val top = y + (height - p.textSize) / 2
+                val top = y + cellPadding + (lineHeight(p) - p.textSize) / 2
                 val left = x + cellPadding
                 c.drawBitmap(bitmap, null, RectF(left, top, left + p.textSize, top + p.textSize), iconPaint)
             }
             val available = column.width - 2 * cellPadding - iconWidth
-            val text = TextUtils.ellipsize(value, p, available, TextUtils.TruncateAt.END).toString()
-            val textX = if (column.alignRight) {
-                x + column.width - cellPadding - p.measureText(text)
-            } else {
-                x + cellPadding + iconWidth
+            value.split('\n').forEachIndexed { line, part ->
+                val linePaint = if (line == 0) p else small
+                val lineBaseline = if (line == 0) {
+                    baseline
+                } else {
+                    y + cellPadding + lineHeight(p) + (line - 1) * lineHeight(small) - small.ascent()
+                }
+                val text = TextUtils.ellipsize(part, linePaint, available, TextUtils.TruncateAt.END).toString()
+                val textX = if (column.alignRight) {
+                    x + column.width - cellPadding - linePaint.measureText(text)
+                } else {
+                    x + cellPadding + iconWidth
+                }
+                c.drawText(text, textX, lineBaseline, linePaint)
             }
-            c.drawText(text, textX, baseline, p)
             x += column.width
         }
         y += height

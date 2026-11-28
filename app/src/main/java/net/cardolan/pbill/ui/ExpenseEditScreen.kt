@@ -2,6 +2,7 @@ package net.cardolan.pbill.ui
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -27,6 +28,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
@@ -45,13 +49,11 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import net.cardolan.pbill.R
 import net.cardolan.pbill.data.ExpenseKind
 import net.cardolan.pbill.data.Repository
-import net.cardolan.pbill.domain.Money
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -147,11 +149,15 @@ fun ExpenseEditScreen(
                     modifier = Modifier.fillMaxWidth(),
                 )
             }
+            if (isTransfer && !state.currencies.isSingle) {
+                TransferCurrencyChoice(state, viewModel::setInMemberCurrency)
+            }
             OutlinedTextField(
                 value = state.amountText,
                 onValueChange = viewModel::setAmount,
                 label = { Text(stringResource(R.string.expense_amount)) },
-                suffix = { Text(state.currency) },
+                suffix = { Text(state.amountCurrency) },
+                supportingText = state.convertedAmount?.let { converted -> { Text("≈ $converted") } },
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                 modifier = Modifier.fillMaxWidth(),
@@ -226,6 +232,34 @@ fun ExpenseEditScreen(
     }
 }
 
+/** Currency of a reimbursement: the participants' one (usual) or the payment one. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun TransferCurrencyChoice(state: ExpenseEditState, onSelect: (inMembers: Boolean) -> Unit) {
+    val currencies = state.currencies
+    Column {
+        Text(
+            stringResource(R.string.transfer_currency),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(bottom = 4.dp),
+        )
+        val options = listOf(
+            true to stringResource(R.string.transfer_currency_members, currencies.members),
+            false to stringResource(R.string.transfer_currency_payment, currencies.payment),
+        )
+        SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+            options.forEachIndexed { index, (inMembers, label) ->
+                SegmentedButton(
+                    selected = state.inMemberCurrency == inMembers,
+                    onClick = { onSelect(inMembers) },
+                    shape = SegmentedButtonDefaults.itemShape(index, options.size),
+                ) { Text(label) }
+            }
+        }
+    }
+}
+
 @Composable
 private fun ParticipantsEditor(state: ExpenseEditState, viewModel: ExpenseEditViewModel) {
     val preview = state.sharePreview
@@ -254,11 +288,9 @@ private fun ParticipantsEditor(state: ExpenseEditState, viewModel: ExpenseEditVi
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                 modifier = Modifier.width(96.dp),
             )
-            Text(
-                preview[id]?.let { Money.format(it, state.currency) }.orEmpty(),
-                textAlign = TextAlign.End,
-                modifier = Modifier.width(96.dp),
-            )
+            Box(Modifier.width(96.dp), contentAlignment = Alignment.CenterEnd) {
+                preview[id]?.let { AmountText(it, state.currencies) }
+            }
         }
     }
 }

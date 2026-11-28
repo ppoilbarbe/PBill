@@ -46,7 +46,15 @@
     <!-- ==AUTO== Automatically translated -->
     <string name="group_name">Nombre de la cuenta</string>
     <!-- ==AUTO== Automatically translated -->
-    <string name="group_currency">Moneda</string>
+    <string name="group_payment_currency">Moneda de los pagos</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="group_member_currency">Moneda de los participantes</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="group_member_currency_help">Moneda del dinero de los participantes: los importes también se muestran en ella.</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="group_exchange_rate">Tipo de cambio</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="group_exchange_rate_help">Al cambiar un valor se actualiza el otro. Los importes se quedan en la moneda de los pagos: cambiar el tipo no hace perder nada.</string>
     <!-- ==AUTO== Automatically translated -->
     <string name="group_delete_title">¿Eliminar esta cuenta?</string>
     <!-- ==AUTO== Automatically translated -->
@@ -144,6 +152,12 @@
     <!-- ==AUTO== Automatically translated -->
     <string name="transfer_to">Para</string>
     <!-- ==AUTO== Automatically translated -->
+    <string name="transfer_currency">Moneda del reembolso</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="transfer_currency_members">%1$s (participantes)</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="transfer_currency_payment">%1$s (pagos)</string>
+    <!-- ==AUTO== Automatically translated -->
     <string name="expense_date">Fecha: %1$s</string>
     <!-- ==AUTO== Automatically translated -->
     <string name="expense_category">Categoría</string>
@@ -212,6 +226,8 @@
     <!-- ==AUTO== Automatically translated -->
     <string name="pdf_subtitle">Generado el %1$s · Moneda %2$s</string>
     <!-- ==AUTO== Automatically translated -->
+    <string name="pdf_exchange_rate">Pagos en %1$s, participantes en %2$s: 1 %1$s = %3$s %2$s</string>
+    <!-- ==AUTO== Automatically translated -->
     <string name="pdf_section_summary">Resumen por miembro</string>
     <!-- ==AUTO== Automatically translated -->
     <string name="pdf_section_remaining">Reembolsos pendientes</string>
@@ -242,9 +258,9 @@
     <!-- ==AUTO== Automatically translated -->
     <string name="action_about">Acerca de</string>
     <!-- ==AUTO== Automatically translated -->
-    <string name="settings_default_currency">Moneda predeterminada</string>
+    <string name="settings_default_currency">Moneda predeterminada de los participantes</string>
     <!-- ==AUTO== Automatically translated -->
-    <string name="settings_default_currency_help">Se propone al crear una cuenta nueva.</string>
+    <string name="settings_default_currency_help">Se propone para los participantes y los pagos de una nueva cuenta.</string>
     <!-- ==AUTO== Automatically translated -->
     <string name="settings_reopen_last">Reabrir la última cuenta</string>
     <!-- ==AUTO== Automatically translated -->
@@ -286,9 +302,9 @@
     <!-- ==AUTO== Automatically translated -->
     <string name="about_version">Versión %1$s</string>
     <!-- ==AUTO== Automatically translated -->
-    <string name="about_description">Reparte gastos compartidos entre amigos, con un peso por miembro: una pareja puede contar por 2, una pareja con un hijo por 2,5…</string>
+    <string name="about_description">Reparte gastos (en salidas, vacaciones…) con un peso por persona, para que pague por varias (2 para una pareja, 1,5 para un adulto con un hijo) o nada (por defecto o gasto por gasto). A menudo pedido en otras aplicaciones de este tipo, nunca hecho.</string>
     <!-- ==AUTO== Automatically translated -->
-    <string name="about_privacy">PBill no usa ninguna cuenta ni conexión de red, y no te rastrea. Tampoco hay notificaciones: PBill nunca te molesta.</string>
+    <string name="about_privacy">PBill es sencillo a propósito: sin publicidad, sin cuenta, sin conexión a la red, sin permisos especiales, sin seguimiento y sin nada que se ejecute en segundo plano. Y te deja tranquilo: ninguna notificación.</string>
     <!-- ==AUTO== Automatically translated -->
     <string name="about_credits">Desarrollado con la ayuda de Claude Code.</string>
 </resources>

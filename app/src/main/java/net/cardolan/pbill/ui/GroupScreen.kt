@@ -76,8 +76,8 @@ import net.cardolan.pbill.data.Repository
 import net.cardolan.pbill.data.Settings
 import net.cardolan.pbill.domain.ExpenseCategory
 import net.cardolan.pbill.domain.MemberNames
-import net.cardolan.pbill.domain.Money
 import net.cardolan.pbill.domain.Participation
+import net.cardolan.pbill.domain.TabCurrencies
 import net.cardolan.pbill.domain.Weight
 
 private const val TAB_EXPENSES = 0
@@ -112,7 +112,7 @@ fun GroupScreen(
         if (state.loaded && state.group == null) onBack()
     }
     val group = state.group ?: return
-    val currency = group.currency
+    val currencies = group.currencies
 
     Scaffold(
         topBar = {
@@ -203,8 +203,8 @@ fun GroupScreen(
                 }
             }
             when (tab) {
-                TAB_EXPENSES -> ExpensesTab(state, currency) { onEditExpense(it.expense.id, it.expense.kind) }
-                TAB_BALANCES -> BalancesTab(state, currency, viewModel::recordSettlement) {
+                TAB_EXPENSES -> ExpensesTab(state, currencies) { onEditExpense(it.expense.id, it.expense.kind) }
+                TAB_BALANCES -> BalancesTab(state, currencies, viewModel::recordSettlement) {
                     onEditExpense(it.expense.id, it.expense.kind)
                 }
                 TAB_MEMBERS -> MembersTab(state) { memberDialog = MemberDialogTarget(it) }
@@ -235,12 +235,12 @@ fun GroupScreen(
             title = stringResource(R.string.action_edit_group),
             confirmLabel = stringResource(R.string.action_save),
             initialName = group.name,
-            initialCurrency = group.currency,
+            initialCurrencies = currencies,
             hasAmounts = state.expenses.isNotEmpty(),
             onDismiss = { editGroup = false },
-            onConfirm = { name, newCurrency ->
+            onConfirm = { name, newCurrencies ->
                 editGroup = false
-                viewModel.updateGroup(name, newCurrency)
+                viewModel.updateGroup(name, newCurrencies)
             },
         )
     }
@@ -264,7 +264,7 @@ fun GroupScreen(
 }
 
 @Composable
-private fun ExpensesTab(state: GroupUiState, currency: String, onClick: (ExpenseRow) -> Unit) {
+private fun ExpensesTab(state: GroupUiState, currencies: TabCurrencies, onClick: (ExpenseRow) -> Unit) {
     if (state.members.isEmpty()) {
         EmptyHint(stringResource(R.string.members_empty))
         return
@@ -273,7 +273,7 @@ private fun ExpensesTab(state: GroupUiState, currency: String, onClick: (Expense
         item {
             Card(Modifier.padding(16.dp)) {
                 Text(
-                    stringResource(R.string.total_spent, Money.format(state.totalSpent, currency)),
+                    stringResource(R.string.total_spent, currencies.format(state.totalSpent)),
                     style = MaterialTheme.typography.titleMedium,
                     modifier = Modifier.padding(16.dp),
                 )
@@ -293,7 +293,7 @@ private fun ExpensesTab(state: GroupUiState, currency: String, onClick: (Expense
                 },
                 headlineContent = { Text(row.expense.title) },
                 supportingContent = { Text(stringResource(R.string.paid_by, row.payerName, date)) },
-                trailingContent = { Text(Money.format(row.expense.amountMinor, currency)) },
+                trailingContent = { AmountText(row.expense.amountMinor, currencies) },
                 modifier = Modifier.clickable { onClick(row) },
             )
             HorizontalDivider()
@@ -304,7 +304,7 @@ private fun ExpensesTab(state: GroupUiState, currency: String, onClick: (Expense
 @Composable
 private fun BalancesTab(
     state: GroupUiState,
-    currency: String,
+    currencies: TabCurrencies,
     onRecord: (SettlementRow) -> Unit,
     onEditTransfer: (ExpenseRow) -> Unit,
 ) {
@@ -324,7 +324,7 @@ private fun BalancesTab(
                 headlineContent = { Text(row.member.name) },
                 supportingContent = { Text(stringResource(R.string.member_weight, Weight.format(row.member.weight))) },
                 trailingContent = {
-                    Text(Money.format(row.balance, currency), color = color, fontWeight = FontWeight.SemiBold)
+                    AmountText(row.balance, currencies, color = color, fontWeight = FontWeight.SemiBold)
                 },
             )
         }
@@ -341,7 +341,7 @@ private fun BalancesTab(
         items(state.settlements, key = { "${it.from.id}>${it.to.id}" }) { settlement ->
             ListItem(
                 headlineContent = { Text(stringResource(R.string.transfer_label, settlement.from.name, settlement.to.name)) },
-                supportingContent = { Text(Money.format(settlement.amount, currency)) },
+                supportingContent = { Text(currencies.format(settlement.amount)) },
                 trailingContent = {
                     TextButton(onClick = { onRecord(settlement) }) { Text(stringResource(R.string.action_mark_paid)) }
                 },
@@ -366,7 +366,9 @@ private fun BalancesTab(
                     Text(stringResource(R.string.transfer_label, row.payerName, row.recipientName.orEmpty()))
                 },
                 supportingContent = { Text(Dates.format(row.expense.date)) },
-                trailingContent = { Text(Money.format(row.expense.amountMinor, currency)) },
+                trailingContent = {
+                    AmountText(row.expense.amountMinor, currencies, inMembers = row.expense.inMemberCurrency)
+                },
                 modifier = Modifier.clickable { onEditTransfer(row) },
             )
             HorizontalDivider()

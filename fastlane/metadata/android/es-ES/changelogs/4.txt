@@ -1,0 +1,4 @@
+- Dos monedas por cuenta, la de los pagos y la de los participantes, con su tipo de cambio: los importes también se muestran convertidos, en pantalla y en el informe PDF
+- Reembolsos en la moneda de los participantes (por defecto) o en la de los pagos
+- Informe PDF: iconos de categoría delante de los títulos de los gastos (desactivables en los ajustes)
+- En la lista de cuentas, atrás pide pulsar otra vez y luego sale

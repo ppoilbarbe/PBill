@@ -1,16 +1,18 @@
-PBill chia chi tiêu chung giữa bạn bè, gia đình hoặc bạn cùng phòng, cho một kỳ nghỉ, một căn hộ ở chung hay một buổi đi chơi. Điểm đặc biệt: mỗi thành viên có một <b>trọng số</b>, để một người trả tiền có thể đại diện cho cả một hộ gia đình.
+PBill chia chi tiêu chung giữa bạn bè, gia đình hoặc bạn cùng phòng, cho một kỳ nghỉ, một căn hộ ở chung hay một buổi đi chơi. Ưu điểm so với các ứng dụng tương tự khác: mỗi thành viên có một <b>trọng số</b>, để một người trả tiền có thể đại diện cho cả một hộ gia đình.
 
 <ul>
-<li>Một người tính là 1, một cặp đôi là 2, một cặp đôi có con là 2,5 hoặc 3…</li>
-<li>Người tham gia nhưng không trả tiền (khách, trẻ em) có thể có trọng số 0.</li>
+<li>Một người tính là 1, một cặp đôi là 2, một người lớn đi cùng con là 1,5, một cặp đôi có con là 2,5 hoặc 3…</li>
+<li>Người không tham gia chi phí (khách, trẻ em) có thể có trọng số 0, theo mặc định hoặc theo từng khoản chi.</li>
 </ul>
 
-PBill được <b>thiết kế đơn giản</b>: không tài khoản, không đám mây, không quảng cáo, không thống kê hay biểu đồ, chỉ có các khoản chi và ai nợ ai bao nhiêu. Dù vậy, ứng dụng vẫn cố gắng hỗ trợ mọi cách chia chi phí: phần chia không đều, người tham gia giữa chừng, người chỉ góp một phần chi tiêu, hoàn tiền giữa các thành viên.
+Tính năng này thường được yêu cầu ở các ứng dụng cùng loại nhưng chưa bao giờ được thực hiện (dù nó không hề phức tạp).
+
+Ưu điểm khác là PBill được <b>thiết kế đơn giản có chủ đích</b>, không có những thứ rườm rà thường thấy: không quảng cáo, không tài khoản, không kết nối mạng, không quyền truy cập lạ (thực ra không cần quyền đặc biệt nào), không theo dõi và không có gì chạy ngầm. Cũng không có đám mây, thống kê hay biểu đồ, chỉ có các khoản chi và ai nợ ai bao nhiêu. Dù vậy, ứng dụng vẫn cố gắng hỗ trợ mọi cách chia chi phí: phần chia không đều, người tham gia giữa chừng, người chỉ góp một phần chi tiêu, hoàn tiền giữa các thành viên.
 
 <b>Tính năng</b>
 
 <ul>
-<li><b>Sổ chi tiêu</b>: mỗi ngân sách chung (một chuyến đi, một căn hộ…) có một sổ riêng, với loại tiền riêng.</li>
+<li><b>Sổ chi tiêu</b>: mỗi ngân sách chung (một chuyến đi, một căn hộ…) có một sổ riêng, với tiền tệ thanh toán, tiền tệ của người tham gia và tỷ giá giữa hai loại: khi đi nghỉ ở Anh, các khoản chi bằng bảng Anh cũng được hiển thị bằng euro.</li>
 <li><b>Thành viên</b> với trọng số mặc định và thời gian tham gia (ngày bắt đầu và ngày kết thúc tùy chọn): các khoản chi mới được chia mặc định cho những thành viên có mặt vào ngày đó.</li>
 <li><b>Khoản chi</b> được chia theo tỷ lệ trọng số. Có thể thay đổi trọng số hoặc bỏ bớt thành viên cho riêng một khoản chi, kèm xem trước ngay phần của từng người.</li>
 <li><b>Danh mục</b>: mỗi khoản chi có thể có một danh mục (đi chợ, nhà hàng, chỗ ở, ô tô, đi lại…), hiển thị bằng biểu tượng.</li>
@@ -23,4 +25,4 @@ PBill được <b>thiết kế đơn giản</b>: không tài khoản, không đ�
 
 <b>Quyền riêng tư</b>
 
-Không tài khoản, không truy cập mạng, không theo dõi, không thông báo, không yêu cầu quyền nào: dữ liệu ở lại trên thiết bị và chỉ rời khỏi đó khi bạn tự chia sẻ báo cáo PDF hoặc xuất bản sao lưu.
+Dữ liệu ở lại trên thiết bị và chỉ rời khỏi đó khi bạn tự chia sẻ báo cáo PDF hoặc xuất bản sao lưu. Và PBill để bạn yên: không có thông báo nào.

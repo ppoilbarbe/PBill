@@ -1,16 +1,18 @@
-PBill partage les dépenses communes entre amis, en famille ou en colocation, pour des vacances, un appartement partagé ou une soirée. Sa particularité : chaque membre a un <b>poids</b>, de sorte qu’un seul payeur peut représenter tout un foyer.
+PBill partage les dépenses communes entre amis, en famille ou en colocation, pour des vacances, un appartement partagé ou une soirée. Son avantage par rapport aux autres applications similaires : chaque membre a un <b>poids</b>, de sorte qu’un seul payeur peut représenter tout un foyer.
 
 <ul>
-<li>Une personne compte pour 1, un couple pour 2, un couple avec un enfant pour 2,5 ou 3…</li>
-<li>Quelqu’un qui participe sans payer (un invité, un enfant) peut avoir un poids de 0.</li>
+<li>Une personne compte pour 1, un couple pour 2, un adulte avec un enfant pour 1,5, un couple avec un enfant pour 2,5 ou 3…</li>
+<li>Quelqu’un qui ne participe pas aux frais (un invité, un enfant) peut avoir un poids de 0, par défaut ou dépense par dépense.</li>
 </ul>
 
-PBill est <b>volontairement simple</b> : pas de compte, pas de cloud, pas de publicité, pas de statistiques ni de graphiques, seulement les dépenses et qui doit quoi. Il essaie pourtant de couvrir toutes les façons de partager les frais : parts inégales, personnes qui arrivent en cours de route, quelqu’un qui ne paie qu’une partie des dépenses, remboursements entre membres.
+C’est souvent demandé pour les autres applications de ce type, mais jamais réalisé (ce n’est pourtant pas compliqué).
+
+L’autre avantage est que PBill est <b>volontairement simple</b>, sans tout le tralala qu’il y a généralement : aucune publicité, aucun compte, aucune connexion réseau, aucune autorisation bizarre (en fait, aucune autorisation spécifique), aucun pistage et rien qui tourne en arrière-plan. Pas de cloud, de statistiques ni de graphiques non plus, seulement les dépenses et qui doit quoi. Il essaie pourtant de couvrir toutes les façons de partager les frais : parts inégales, personnes qui arrivent en cours de route, quelqu’un qui ne paie qu’une partie des dépenses, remboursements entre membres.
 
 <b>Fonctionnalités</b>
 
 <ul>
-<li><b>Ardoises</b> : une ardoise par budget commun (un voyage, un appartement…), chacune avec sa propre devise.</li>
+<li><b>Ardoises</b> : une ardoise par budget commun (un voyage, un appartement…), chacune avec la devise de ses paiements et celle de ses participants, avec leur taux de change : en vacances en Angleterre, les dépenses en livres sont aussi affichées en euros.</li>
 <li><b>Membres</b> avec un poids par défaut et une période de participation (date de début et date de fin facultative) : les nouvelles dépenses sont partagées par défaut entre les membres présents à leur date.</li>
 <li><b>Dépenses</b> réparties proportionnellement aux poids. Les poids peuvent être modifiés ou des membres écartés pour une seule dépense, avec un aperçu immédiat de chaque part.</li>
 <li><b>Catégories</b> : une catégorie facultative par dépense (courses, restaurant, hébergement, voiture, voyage…), affichée sous forme d’icône.</li>
@@ -23,4 +25,4 @@ PBill est <b>volontairement simple</b> : pas de compte, pas de cloud, pas de pu
 
 <b>Confidentialité</b>
 
-Pas de compte, pas d’accès au réseau, pas de pistage, pas de notification, aucune autorisation : les données restent sur l’appareil et n’en sortent que lorsque vous partagez vous-même un rapport PDF ou exportez une sauvegarde.
+Les données restent sur l’appareil et n’en sortent que lorsque vous partagez vous-même un rapport PDF ou exportez une sauvegarde. Et PBill vous laisse tranquille : aucune notification.

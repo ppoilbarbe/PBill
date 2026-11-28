@@ -6,8 +6,28 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-11-28
+
 ### Added
 
+- Tab currencies: a tab has the currency of its payments and the currency of
+  its participants, with an exchange rate entered either way (1 GBP = x EUR or
+  1 EUR = y GBP, the other value follows); when they differ, amounts are also
+  shown converted, on screen and in the PDF report. Amounts stay stored in the
+  payment currency, so changing the rate loses nothing; existing tabs keep a
+  single currency (database migration to version 2)
+- Reimbursements are entered in the participants' currency (by default,
+  including the suggested ones marked as paid) or in the payment currency;
+  their amount is kept in that currency and converted at the current rate in
+  the balances
+- Backup files (version 2) include the participants' currency, the exchange
+  rate and the currency of each reimbursement; version 1 files can still be
+  imported
+- Privacy policy (`PRIVACY.md`), for the store listings
+- Example tabs of the store screenshots in `bill-samples/` (a trip to London,
+  in English and in French); `make pull-bill-samples` copies the backups
+  `pbill*.json` of the Downloads folder of the device into it, and
+  `make push-bill-samples` copies them back to a device, to be imported
 - PDF report: the category icon is shown at the start of each expense title;
   a setting (on by default) turns it off
 - `make icon-png` renders the icon as shown by Android (rounded corners,
@@ -21,6 +41,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Back on the list of tabs asks to press again, then quits the app instead of
   leaving it in the background
 - About screen, README and store listing: PBill shows no notifications
+- About screen, README and store listing: description reworked around the
+  weights (1.5 for an adult with a child, 0 by default or expense by
+  expense) and the simplicity of the app (no ads, no account, no network, no
+  special permission, no tracking, nothing running in the background, no
+  notifications)
+- Settings: the default currency is the default currency of the participants
+- Debug build: own application id (`net.cardolan.pbill.debug`) and name
+  ("PBill debug"), so that it installs next to the release build; the
+  Makefile targets acting on an installed app take `DEBUG=1` for it, and
+  `make uninstall-debug` removes it
+- README and store listing: tabs described with their two currencies
+- Store screenshots retaken in English and in French, with two more (8 and 9)
 - Launcher icon source renamed from `art/icon.svg` to `art/pbill-android.svg`
 
 ## [0.3.0] - 2026-11-23

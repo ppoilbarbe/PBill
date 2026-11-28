@@ -30,7 +30,11 @@
     <string name="press_back_again">Appuyez à nouveau sur Retour pour quitter l’application</string>
     <string name="group_new_title">Nouvelle ardoise</string>
     <string name="group_name">Nom de l’ardoise</string>
-    <string name="group_currency">Devise</string>
+    <string name="group_payment_currency">Devise des paiements</string>
+    <string name="group_member_currency">Devise des participants</string>
+    <string name="group_member_currency_help">Devise de l’argent des participants&#160;: les montants y sont aussi affichés.</string>
+    <string name="group_exchange_rate">Taux de change</string>
+    <string name="group_exchange_rate_help">Modifier une valeur met l’autre à jour. Les montants restent dans la devise des paiements&#160;: changer le taux ne fait rien perdre.</string>
     <string name="group_delete_title">Supprimer cette ardoise&#8239;?</string>
     <string name="group_delete_message">Tous ses membres, dépenses et remboursements seront définitivement supprimés.</string>
     <!-- ==AUTO== Automatically translated -->
@@ -95,6 +99,9 @@
     <string name="expense_paid_by">Payé par</string>
     <string name="transfer_from">De</string>
     <string name="transfer_to">À</string>
+    <string name="transfer_currency">Devise du remboursement</string>
+    <string name="transfer_currency_members">%1$s (participants)</string>
+    <string name="transfer_currency_payment">%1$s (paiements)</string>
     <string name="expense_date">Date&#160;: %1$s</string>
     <!-- ==AUTO== Automatically translated -->
     <string name="expense_category">Catégorie</string>
@@ -144,6 +151,7 @@
     <string name="pdf_share_title">Partager le rapport</string>
     <string name="pdf_error">Impossible de créer le rapport PDF.</string>
     <string name="pdf_subtitle">Généré le %1$s · Devise %2$s</string>
+    <string name="pdf_exchange_rate">Paiements en %1$s, participants en %2$s&#160;: 1 %1$s = %3$s %2$s</string>
     <string name="pdf_section_summary">Récapitulatif par membre</string>
     <string name="pdf_section_remaining">Remboursements restants</string>
     <string name="pdf_section_transfers">Remboursements effectués</string>
@@ -160,8 +168,8 @@
     <!-- Settings and about -->
     <string name="action_settings">Paramètres</string>
     <string name="action_about">À propos</string>
-    <string name="settings_default_currency">Devise par défaut</string>
-    <string name="settings_default_currency_help">Proposée à la création d’une ardoise.</string>
+    <string name="settings_default_currency">Devise par défaut des participants</string>
+    <string name="settings_default_currency_help">Proposée pour les participants et les paiements d’une nouvelle ardoise.</string>
     <string name="settings_reopen_last">Rouvrir la dernière ardoise</string>
     <string name="settings_reopen_last_help">Au lancement, PBill affiche la dernière ardoise ouverte, sauf si elle a été supprimée.</string>
     <string name="settings_pdf_icons">Icônes des catégories dans le rapport PDF</string>
@@ -197,7 +205,7 @@
         <item quantity="many">%d ardoises importées</item>
     </plurals>
     <string name="about_version">Version %1$s</string>
-    <string name="about_description">Partagez des dépenses entre amis, avec un poids par membre&#160;: un couple peut compter pour 2, un couple avec un enfant pour 2,5…</string>
-    <string name="about_privacy">PBill n’utilise ni compte ni connexion réseau, et ne vous piste pas. Pas de notification non plus&#160;: PBill ne vous dérange jamais.</string>
+    <string name="about_description">Partage de frais (sorties, vacances…) avec un poids par personne, pour qu’elle paye pour plusieurs (2 pour un couple, 1,5 pour un adulte avec un enfant) ou rien du tout (par défaut ou dépense par dépense). Souvent demandé pour les autres applications de ce type, jamais réalisé.</string>
+    <string name="about_privacy">PBill est volontairement simple&#160;: aucune publicité, aucun compte, aucune connexion réseau, aucune autorisation spécifique, aucun pistage et rien qui tourne en arrière-plan. Et il vous laisse tranquille&#160;: aucune notification.</string>
     <string name="about_credits">Développé avec l’aide de Claude Code.</string>
 </resources>

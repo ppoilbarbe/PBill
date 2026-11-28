@@ -1,5 +1,6 @@
 package net.cardolan.pbill.data
 
+import net.cardolan.pbill.domain.ExchangeRate
 import net.cardolan.pbill.domain.ExpenseCategory
 import org.json.JSONArray
 import org.json.JSONException
@@ -26,7 +27,11 @@ class BackupFormatException(message: String, cause: Throwable? = null) : Excepti
  */
 object BackupJson {
     private const val FORMAT = "pbill"
-    const val VERSION = 1
+    /**
+     * 2: participants' currency and exchange rate of the tabs, currency of the reimbursements
+     * (absent from version 1 files).
+     */
+    const val VERSION = 2
 
     fun encode(tabs: List<TabBackup>): String {
         val root = JSONObject()
@@ -42,6 +47,8 @@ object BackupJson {
             .put("id", tab.group.id)
             .put("name", tab.group.name)
             .put("currency", tab.group.currency)
+            .put("memberCurrency", tab.group.memberCurrency)
+            .put("exchangeRate", tab.group.exchangeRate)
             .put("createdAt", tab.group.createdAt)
             .put("members", JSONArray(tab.members.map { member ->
                 JSONObject()
@@ -61,6 +68,7 @@ object BackupJson {
                     .put("date", day(expense.date))
                     .put("kind", expense.kind)
                     .put("category", expense.category)
+                    .put("inMemberCurrency", expense.inMemberCurrency)
                     .put("createdAt", expense.createdAt)
                     .put("shares", JSONArray(sharesByExpense[expense.id].orEmpty().map { share ->
                         JSONObject().put("memberId", share.memberId).put("weight", share.weight)
@@ -90,8 +98,21 @@ object BackupJson {
     private fun decodeTab(json: JSONObject): TabBackup {
         val groupId = json.getString("id")
         val currency = json.getString("currency")
-        require(runCatching { Currency.getInstance(currency) }.isSuccess, "unknown currency $currency")
-        val group = GroupEntity(groupId, json.getString("name"), currency, json.getLong("createdAt"))
+        require(isCurrency(currency), "unknown currency $currency")
+        // Version 1 files have neither: the participants pay in the currency of the tab
+        val memberCurrency = json.optString("memberCurrency").ifEmpty { currency }
+        require(isCurrency(memberCurrency), "unknown currency $memberCurrency")
+        val exchangeRate = if (memberCurrency == currency) "1" else json.getString("exchangeRate")
+        val rate = ExchangeRate.fromStorage(exchangeRate)
+        require(rate != null, "invalid exchange rate $exchangeRate")
+        val group = GroupEntity(
+            groupId,
+            json.getString("name"),
+            currency,
+            json.getLong("createdAt"),
+            memberCurrency,
+            ExchangeRate.toStorage(rate!!),
+        )
         val members = json.getJSONArray("members").objects().map { m ->
             MemberEntity(
                 id = m.getString("id"),
@@ -130,10 +151,14 @@ object BackupJson {
                 kind = kind,
                 createdAt = e.getLong("createdAt"),
                 category = ExpenseCategory.fromKey(e.optString("category")).name,
+                // Absent from version 1 files: amounts in the payment currency
+                inMemberCurrency = e.optBoolean("inMemberCurrency", false),
             )
         }
         return TabBackup(group, members, expenses, shares)
     }
+
+    private fun isCurrency(code: String) = runCatching { Currency.getInstance(code) }.isSuccess
 
     private fun require(condition: Boolean, message: String) {
         if (!condition) throw BackupFormatException(message)

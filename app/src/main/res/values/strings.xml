@@ -26,7 +26,11 @@
     <string name="press_back_again">Press back again to quit</string>
     <string name="group_new_title">New tab</string>
     <string name="group_name">Tab name</string>
-    <string name="group_currency">Currency</string>
+    <string name="group_payment_currency">Payment currency</string>
+    <string name="group_member_currency">Participants\' currency</string>
+    <string name="group_member_currency_help">Currency of the participants\' money: amounts are also shown in it.</string>
+    <string name="group_exchange_rate">Exchange rate</string>
+    <string name="group_exchange_rate_help">Changing one value updates the other. Amounts stay in the payment currency: changing the rate loses nothing.</string>
     <string name="group_delete_title">Delete this tab?</string>
     <string name="group_delete_message">All its members, expenses and payments will be permanently deleted.</string>
     <string name="group_currency_not_converted">Amounts are kept as they are, not converted.</string>
@@ -80,6 +84,9 @@
     <string name="expense_paid_by">Paid by</string>
     <string name="transfer_from">From</string>
     <string name="transfer_to">To</string>
+    <string name="transfer_currency">Currency of the reimbursement</string>
+    <string name="transfer_currency_members">%1$s (participants)</string>
+    <string name="transfer_currency_payment">%1$s (payments)</string>
     <string name="expense_date">Date: %1$s</string>
     <string name="expense_category">Category</string>
     <string name="category_none">None</string>
@@ -116,6 +123,7 @@
     <string name="pdf_share_title">Share the report</string>
     <string name="pdf_error">Could not create the PDF report.</string>
     <string name="pdf_subtitle">Generated on %1$s · Currency %2$s</string>
+    <string name="pdf_exchange_rate">Payments in %1$s, participants in %2$s: 1 %1$s = %3$s %2$s</string>
     <string name="pdf_section_summary">Summary by member</string>
     <string name="pdf_section_remaining">Remaining reimbursements</string>
     <string name="pdf_section_transfers">Reimbursements made</string>
@@ -132,8 +140,8 @@
     <!-- Settings and about -->
     <string name="action_settings">Settings</string>
     <string name="action_about">About</string>
-    <string name="settings_default_currency">Default currency</string>
-    <string name="settings_default_currency_help">Suggested when creating a new tab.</string>
+    <string name="settings_default_currency">Default currency of the participants</string>
+    <string name="settings_default_currency_help">Suggested for the participants and the payments of a new tab.</string>
     <string name="settings_reopen_last">Reopen the last tab</string>
     <string name="settings_reopen_last_help">When PBill starts, show the last tab you opened, unless it was deleted.</string>
     <string name="settings_pdf_icons">Category icons in the PDF report</string>
@@ -156,7 +164,7 @@
         <item quantity="other">%d tabs imported</item>
     </plurals>
     <string name="about_version">Version %1$s</string>
-    <string name="about_description">Split shared expenses between friends, with a weight per member: a couple can count for 2, a couple with a child for 2.5…</string>
-    <string name="about_privacy">PBill uses no account and no network connection, and does not track you. No notifications either: PBill never disturbs you.</string>
+    <string name="about_description">Split expenses (on outings, holidays…) with a weight per person, so that they pay for several (2 for a couple, 1.5 for an adult with a child) or nothing at all (by default or expense by expense). Often requested for other apps of this kind, never done.</string>
+    <string name="about_privacy">PBill is deliberately simple: no ads, no account, no network connection, no special permission, no tracking and nothing running in the background. And it leaves you alone: no notifications.</string>
     <string name="about_credits">Developed with the help of Claude Code.</string>
 </resources>

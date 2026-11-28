@@ -1,0 +1,4 @@
+- Due valute per conto, quella dei pagamenti e quella dei partecipanti, con il tasso di cambio: gli importi sono mostrati anche convertiti, sullo schermo e nel report PDF
+- Rimborsi nella valuta dei partecipanti (predefinita) o in quella dei pagamenti
+- Report PDF: icone delle categorie davanti ai titoli delle spese (disattivabili nelle impostazioni)
+- Nell’elenco dei conti, indietro chiede di premere di nuovo, poi esce

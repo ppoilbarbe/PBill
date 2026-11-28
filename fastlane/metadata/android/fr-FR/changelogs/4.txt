@@ -1,0 +1,4 @@
+- Deux devises par ardoise, celle des paiements et celle des participants, avec leur taux de change : les montants sont aussi affichés convertis, à l’écran et dans le rapport PDF
+- Remboursements dans la devise des participants (par défaut) ou dans celle des paiements
+- Rapport PDF : icônes des catégories devant les titres des dépenses (désactivables dans les paramètres)
+- Sur la liste des ardoises, retour demande un second appui, puis quitte

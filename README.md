@@ -1,25 +1,38 @@
 # PBill
 
 PBill is an Android app to split shared expenses between friends, family or
-housemates, for a holiday, a shared flat or an evening out. Its specificity:
-each member has a **weight**, so that one payer can stand for a whole
-household.
+housemates, for a holiday, a shared flat or an evening out. Its advantage
+over other similar apps: each member has a **weight**, so that one payer can
+stand for a whole household.
 
-- A person counts for 1, a couple for 2, a couple with a child for 2.5 or 3…
-- Someone who takes part without paying (a guest, a child) can have a weight
-  of 0.
+- A person counts for 1, a couple for 2, an adult with a child for 1.5, a
+  couple with a child for 2.5 or 3…
+- Someone who does not share the costs (a guest, a child) can have a weight
+  of 0, by default or expense by expense.
 
-PBill is **deliberately simple**, with no bells and whistles: no account, no
-cloud, no ads, no statistics or charts, just the expenses and who owes what.
-It still tries to cover every way of sharing costs: uneven shares, people
-joining along the way, someone who only pays for part of the expenses,
-reimbursements between members.
+This is often requested for other apps of this kind but never done (yet it is
+not complicated).
+
+The other advantage is that PBill is **deliberately simple**, without the
+usual bells and whistles: no ads, no account, no network connection, no weird
+permission (in fact no specific permission at all), no tracking and nothing
+running in the background. No cloud, statistics or charts either, just the
+expenses and who owes what. It still tries to cover every way of sharing
+costs: uneven shares, people joining along the way, someone who only pays for
+part of the expenses, reimbursements between members.
 
 ## Features
 
-- **Tabs**: one tab per shared budget (a trip, a flat…), each with its own
-  currency, chosen from a searchable list. Name and currency can be changed
-  later (amounts are kept as they are, not converted).
+- **Tabs**: one tab per shared budget (a trip, a flat…), with two
+  currencies chosen from a searchable list: the currency of the payments, in
+  which amounts are entered and stored, and the currency of the participants'
+  money, with the exchange rate entered either way (1 GBP = x EUR or
+  1 EUR = y GBP, the other value follows). When they differ, every amount is
+  also shown converted, on screen and in the PDF report: on holiday in England,
+  expenses in pounds are also shown in euros. Reimbursements are entered in
+  the participants' currency by default, or in the payment currency, and kept
+  in it. Name, currencies and rate can be changed later (amounts are kept as
+  they are, not converted).
 - **Members** with a default weight and a participation period: a start date
   (by default the day they are added) and an optional end date. New expenses
   are shared by default between the members taking part on their date;
@@ -42,14 +55,15 @@ reimbursements between members.
 - **Backup**: export of every tab to a JSON file, in Downloads by default (a
   shared folder, so the file survives the uninstallation of the app), and
   import of such a file; an imported tab replaces the one with the same id.
-- **Settings**: default currency for new tabs, and an option to reopen the
-  last tab at startup.
+- **Settings**: default currency of the participants (also the payment
+  currency suggested for a new tab), an option to reopen the last
+  tab at startup, and an option to show the category icons in the PDF report.
 - **Languages**: English, French, German, Spanish, Italian, Russian and
   Vietnamese.
-- **Privacy**: no account, no network access, no tracking; the data stays on
-  the device, and only leaves it in the PDF reports and backups you share or
-  export yourself.
-- **No notifications**: PBill never disturbs you.
+- **Privacy**: the data stays on the device, and only leaves it in the PDF
+  reports and backups you share or export yourself (see the
+  [privacy policy](PRIVACY.md)).
+- **No notifications**: PBill leaves you alone.
 
 ## Requirements
 
@@ -85,8 +99,15 @@ On a phone connected over USB (USB debugging enabled):
 ```bash
 make run-debug                # build, install and launch
 make run-debug LANG=de_DE     # same, with the app shown in German
-make lang LANG=system         # back to the phone language
+make lang LANG=system DEBUG=1 # back to the phone language
 ```
+
+The debug build has its own application id, `net.cardolan.pbill.debug`, and is
+named "PBill debug": it installs next to the release build (`make run`), with
+its own data, although the two are signed with different keys. The targets
+acting on an installed app (`lang`, `restart`, `log`, `clear-data`,
+`uninstall`…) act on the release build, or on the debug one with `DEBUG=1`;
+`make uninstall-debug` removes the debug build.
 
 On the emulator:
 

@@ -1,7 +1,17 @@
 # ── Application identifiers ──────────────────────────────────────────────────
 
 APP_ID   := net.cardolan.pbill
-ACTIVITY := $(APP_ID)/.MainActivity
+# The debug build has its own id (applicationIdSuffix): it installs next to the
+# release one, with its own data, whatever the signing key of each
+APP_ID_DBG := $(APP_ID).debug
+# Targets acting on an installed app (lang, restart, log, clear-data…) act on
+# the release one, or on the debug one with DEBUG=1
+DEBUG    ?=
+TARGET_ID := $(if $(DEBUG),$(APP_ID_DBG),$(APP_ID))
+# The activity class keeps its package whatever the application id
+ACTIVITY     := $(APP_ID)/$(APP_ID).MainActivity
+ACTIVITY_DBG := $(APP_ID_DBG)/$(APP_ID).MainActivity
+TARGET_ACTIVITY := $(TARGET_ID)/$(APP_ID).MainActivity
 APK_DBG  := app/build/outputs/apk/debug/app-debug.apk
 APK_REL  := app/build/outputs/apk/release/app-release.apk
 AAB_REL  := app/build/outputs/bundle/release/app-release.aab
@@ -18,6 +28,12 @@ RELEASE_CERT_SHA256 := BD:81:BE:4B:A1:AF:1A:D4:3B:F3:EC:9C:31:D4:6B:2C:F8:10:D5:
 FASTLANE_DIR := fastlane/metadata/android
 # Fastlane locale of the screenshots taken with "make avd-screenshot NAME=…"
 LOCALE       ?= en-US
+# Example tabs of the store screenshots: backups exported by the app (Settings →
+# Export the tabs) to the Downloads folder of the device, kept in SAMPLES_DIR
+# (make pull-bill-samples) and put back on a device to be imported again (make
+# push-bill-samples)
+SAMPLES_DIR      := bill-samples
+DEVICE_DOWNLOADS := /sdcard/Download
 # Clone of the fdroiddata fork holding metadata/$(APP_ID).yml (make fdroid-check)
 FDROIDDATA   ?= ../fdroiddata
 
@@ -444,40 +460,42 @@ avd-stop: _check-emulator ## Stop the emulator cleanly
 	@echo "✓ Emulator stopped"
 
 .PHONY: avd-install-debug
-avd-install-debug: _check-emulator debug ## Build and install the debug APK on the emulator
+avd-install-debug: _check-emulator debug ## Build and install the debug APK (net.cardolan.pbill.debug) on the emulator
 	$(ADBE) install -r $(APK_DBG)
 	@$(MAKE) --no-print-directory avd-lang
 
 .PHONY: avd-lang
-avd-lang: _check-emulator ## Set the app language on the emulator (LANG=xx_YY, default: user locale)
-	@if $(ADBE) shell pm path $(APP_ID) > /dev/null 2>&1; then \
-	  $(ADBE) shell cmd locale set-app-locales $(APP_ID) --locales '$(APP_LOCALE)' && \
-	  echo "✓ $(APP_ID) language: $(or $(APP_LOCALE),device language)"; \
-	else \
-	  echo "  $(APP_ID) not installed yet: its language will be set on install"; \
-	fi
+avd-lang: _check-emulator ## Set the language of the installed apps (release and debug) on the emulator (LANG=xx_YY, default: user locale)
+	@for id in $(APP_ID) $(APP_ID_DBG); do \
+	  if $(ADBE) shell pm path $$id > /dev/null 2>&1; then \
+	    $(ADBE) shell cmd locale set-app-locales $$id --locales '$(APP_LOCALE)' && \
+	    echo "✓ $$id language: $(or $(APP_LOCALE),device language)"; \
+	  else \
+	    echo "  $$id not installed: its language will be set on install"; \
+	  fi; \
+	done
 
 .PHONY: avd-run-debug
-avd-run-debug: avd-install-debug ## Build, install and launch the app on the emulator
-	$(ADBE) shell am start -n $(ACTIVITY)
+avd-run-debug: avd-install-debug ## Build, install and launch the debug app on the emulator
+	$(ADBE) shell am start -n $(ACTIVITY_DBG)
 
 .PHONY: avd-restart
-avd-restart: _check-emulator ## Restart the app on the emulator
-	$(ADBE) shell am force-stop $(APP_ID)
-	$(ADBE) shell am start -n $(ACTIVITY)
+avd-restart: _check-emulator ## Restart the app on the emulator (DEBUG=1: the debug app)
+	$(ADBE) shell am force-stop $(TARGET_ID)
+	$(ADBE) shell am start -n $(TARGET_ACTIVITY)
 
-# Needed after a change of the database schema: there are no migrations
-# before the first release, so Room refuses to open the old database.
+# Needed after a change of an unreleased database schema, which Room refuses to
+# open (migrations only cover the released schemas)
 .PHONY: avd-clear-data
-avd-clear-data: _check-emulator ## Delete the app data on the emulator (database, settings), then restart it
-	@read -p "Delete all PBill data on the emulator? [y/N] " ans; \
+avd-clear-data: _check-emulator ## Delete the app data on the emulator (database, settings), then restart it (DEBUG=1: the debug app)
+	@read -p "Delete all data of $(TARGET_ID) on the emulator? [y/N] " ans; \
 	[ "$$ans" = "y" ] || { echo "Cancelled."; exit 1; }
-	$(ADBE) shell pm clear $(APP_ID)
-	$(ADBE) shell am start -n $(ACTIVITY)
+	$(ADBE) shell pm clear $(TARGET_ID)
+	$(ADBE) shell am start -n $(TARGET_ACTIVITY)
 
 .PHONY: avd-log
-avd-log: _check-emulator ## Live app logs on the emulator (Ctrl-C to quit)
-	$(ADBE) logcat --pid=$$($(ADBE) shell pidof -s $(APP_ID)) -v color
+avd-log: _check-emulator ## Live app logs on the emulator (Ctrl-C to quit; DEBUG=1: the debug app)
+	$(ADBE) logcat --pid=$$($(ADBE) shell pidof -s $(TARGET_ID)) -v color
 
 .PHONY: avd-screenshot
 avd-screenshot: _check-emulator ## Capture the emulator screen into screenshot.png, or the store screenshot NAME (LOCALE=en-US)
@@ -605,14 +623,14 @@ install: _check-device release-apk ## Build and install the signed release APK o
 	$(if $(_LANG_SET),@$(MAKE) --no-print-directory lang)
 
 .PHONY: install-debug
-install-debug: _check-device debug ## Build and install the debug APK on the device (app language: LANG=xx_YY)
+install-debug: _check-device debug ## Build and install the debug APK (net.cardolan.pbill.debug) on the device (app language: LANG=xx_YY)
 	$(ADB) install -r $(APK_DBG)
-	$(if $(_LANG_SET),@$(MAKE) --no-print-directory lang)
+	$(if $(_LANG_SET),@$(MAKE) --no-print-directory lang DEBUG=1)
 
 .PHONY: lang
-lang: _check-device ## Set the app language on the device (LANG=xx_YY; LANG=system: device language)
-	$(ADB) shell cmd locale set-app-locales $(APP_ID) --locales '$(APP_LOCALE)'
-	@echo "✓ $(APP_ID) language: $(or $(APP_LOCALE),device language)"
+lang: _check-device ## Set the app language on the device (LANG=xx_YY; LANG=system: device language; DEBUG=1: the debug app)
+	$(ADB) shell cmd locale set-app-locales $(TARGET_ID) --locales '$(APP_LOCALE)'
+	@echo "✓ $(TARGET_ID) language: $(or $(APP_LOCALE),device language)"
 
 .PHONY: run
 run: install ## Build, install and launch the app in release mode
@@ -620,27 +638,31 @@ run: install ## Build, install and launch the app in release mode
 
 .PHONY: run-debug
 run-debug: install-debug ## Build, install and launch the app in debug mode
-	$(ADB) shell am start -n $(ACTIVITY)
+	$(ADB) shell am start -n $(ACTIVITY_DBG)
 
 .PHONY: uninstall
-uninstall: _check-device ## Uninstall the app from the device
-	$(ADB) uninstall $(APP_ID)
+uninstall: _check-device ## Uninstall the app from the device (DEBUG=1: the debug app)
+	$(ADB) uninstall $(TARGET_ID)
+
+.PHONY: uninstall-debug
+uninstall-debug: _check-device ## Uninstall the debug app (net.cardolan.pbill.debug) from the device
+	$(ADB) uninstall $(APP_ID_DBG)
 
 .PHONY: stop
-stop: _check-device ## Force-stop the app
-	$(ADB) shell am force-stop $(APP_ID)
+stop: _check-device ## Force-stop the app (DEBUG=1: the debug app)
+	$(ADB) shell am force-stop $(TARGET_ID)
 
 .PHONY: restart
-restart: _check-device stop ## Restart the app
-	$(ADB) shell am start -n $(ACTIVITY)
+restart: _check-device stop ## Restart the app (DEBUG=1: the debug app)
+	$(ADB) shell am start -n $(TARGET_ACTIVITY)
 
 # ── Logs ─────────────────────────────────────────────────────────────────────
 
 ## Logs
 
 .PHONY: log
-log: _check-device ## Show live app logs (Ctrl-C to quit)
-	$(ADB) logcat --pid=$$($(ADB) shell pidof -s $(APP_ID)) -v color
+log: _check-device ## Show live app logs (Ctrl-C to quit; DEBUG=1: the debug app)
+	$(ADB) logcat --pid=$$($(ADB) shell pidof -s $(TARGET_ID)) -v color
 
 .PHONY: log-clear
 log-clear: _check-device ## Clear the logcat buffer
@@ -651,21 +673,39 @@ log-clear: _check-device ## Clear the logcat buffer
 ## App data
 
 .PHONY: clear-data
-clear-data: stop ## Erase all app data
-	@read -p "Erase all app data? [y/N] " ans; \
-	[ "$$ans" = "y" ] && $(ADB) shell pm clear $(APP_ID) && echo "Data erased." || echo "Cancelled."
+clear-data: stop ## Erase all app data (DEBUG=1: the debug app)
+	@read -p "Erase all data of $(TARGET_ID)? [y/N] " ans; \
+	[ "$$ans" = "y" ] && $(ADB) shell pm clear $(TARGET_ID) && echo "Data erased." || echo "Cancelled."
+
+.PHONY: pull-bill-samples
+pull-bill-samples: _check-device ## Copy the backups pbill*.json of the device Downloads folder into bill-samples/
+	@mkdir -p $(SAMPLES_DIR)
+	@files=$$($(ADB) shell 'ls -1 $(DEVICE_DOWNLOADS)/pbill*.json 2>/dev/null' | tr -d '\r'); \
+	[ -n "$$files" ] || { echo "✗ No pbill*.json in $(DEVICE_DOWNLOADS) on the device"; exit 1; }; \
+	printf '%s\n' "$$files" | while IFS= read -r f; do \
+	  out=$$($(ADB) pull "$$f" "$(SAMPLES_DIR)/" < /dev/null 2>&1) \
+	    && echo "✓ $(SAMPLES_DIR)/$$(basename "$$f")" || { echo "✗ $$f: $$out"; exit 1; }; \
+	done
+
+.PHONY: push-bill-samples
+push-bill-samples: _check-device ## Copy bill-samples/pbill*.json into the device Downloads folder (to import them in the app)
+	@ls $(SAMPLES_DIR)/pbill*.json > /dev/null 2>&1 || { echo "✗ No pbill*.json in $(SAMPLES_DIR)/"; exit 1; }
+	@for f in $(SAMPLES_DIR)/pbill*.json; do \
+	  out=$$($(ADB) push "$$f" "$(DEVICE_DOWNLOADS)/" < /dev/null 2>&1) \
+	    && echo "✓ $(DEVICE_DOWNLOADS)/$$(basename "$$f")" || { echo "✗ $$f: $$out"; exit 1; }; \
+	done
 
 .PHONY: permissions
-permissions: _check-device ## Show the app permission state on the device
-	$(ADB) shell dumpsys package $(APP_ID) | grep -A2 "permission\."
+permissions: _check-device ## Show the app permission state on the device (DEBUG=1: the debug app)
+	$(ADB) shell dumpsys package $(TARGET_ID) | grep -A2 "permission\."
 
 # ── Information ──────────────────────────────────────────────────────────────
 
 ## Information
 
 .PHONY: info
-info: _check-device ## Show information about the installed app (version, install dates)
-	@$(ADB) shell dumpsys package $(APP_ID) 2>/dev/null \
+info: _check-device ## Show information about the installed app (version, install dates; DEBUG=1: the debug app)
+	@$(ADB) shell dumpsys package $(TARGET_ID) 2>/dev/null \
 	    | grep -E "versionName|versionCode|firstInstallTime|lastUpdateTime" \
 	    || echo "  (not installed on the device)"
 

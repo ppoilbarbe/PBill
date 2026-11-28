@@ -46,7 +46,15 @@
     <!-- ==AUTO== Automatically translated -->
     <string name="group_name">Название счёта</string>
     <!-- ==AUTO== Automatically translated -->
-    <string name="group_currency">Валюта</string>
+    <string name="group_payment_currency">Валюта платежей</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="group_member_currency">Валюта участников</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="group_member_currency_help">Валюта денег участников: суммы также показываются в ней.</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="group_exchange_rate">Обменный курс</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="group_exchange_rate_help">Изменение одного значения обновляет другое. Суммы хранятся в валюте платежей: при изменении курса ничего не теряется.</string>
     <!-- ==AUTO== Automatically translated -->
     <string name="group_delete_title">Удалить этот счёт?</string>
     <!-- ==AUTO== Automatically translated -->
@@ -144,6 +152,12 @@
     <!-- ==AUTO== Automatically translated -->
     <string name="transfer_to">Кому</string>
     <!-- ==AUTO== Automatically translated -->
+    <string name="transfer_currency">Валюта возврата</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="transfer_currency_members">%1$s (участники)</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="transfer_currency_payment">%1$s (платежи)</string>
+    <!-- ==AUTO== Automatically translated -->
     <string name="expense_date">Дата: %1$s</string>
     <!-- ==AUTO== Automatically translated -->
     <string name="expense_category">Категория</string>
@@ -212,6 +226,8 @@
     <!-- ==AUTO== Automatically translated -->
     <string name="pdf_subtitle">Создан %1$s · Валюта %2$s</string>
     <!-- ==AUTO== Automatically translated -->
+    <string name="pdf_exchange_rate">Платежи в %1$s, участники в %2$s: 1 %1$s = %3$s %2$s</string>
+    <!-- ==AUTO== Automatically translated -->
     <string name="pdf_section_summary">Сводка по участникам</string>
     <!-- ==AUTO== Automatically translated -->
     <string name="pdf_section_remaining">Оставшиеся возвраты</string>
@@ -242,9 +258,9 @@
     <!-- ==AUTO== Automatically translated -->
     <string name="action_about">О приложении</string>
     <!-- ==AUTO== Automatically translated -->
-    <string name="settings_default_currency">Валюта по умолчанию</string>
+    <string name="settings_default_currency">Валюта участников по умолчанию</string>
     <!-- ==AUTO== Automatically translated -->
-    <string name="settings_default_currency_help">Предлагается при создании нового счёта.</string>
+    <string name="settings_default_currency_help">Предлагается для участников и платежей нового счёта.</string>
     <!-- ==AUTO== Automatically translated -->
     <string name="settings_reopen_last">Открывать последний счёт</string>
     <!-- ==AUTO== Automatically translated -->
@@ -288,9 +304,9 @@
     <!-- ==AUTO== Automatically translated -->
     <string name="about_version">Версия %1$s</string>
     <!-- ==AUTO== Automatically translated -->
-    <string name="about_description">Делите общие расходы с друзьями, задавая вес каждому участнику: пара может считаться за 2, пара с ребёнком за 2,5…</string>
+    <string name="about_description">Делите расходы (на прогулках, в отпуске…) с весом для каждого человека, чтобы он платил за нескольких (2 за пару, 1,5 за взрослого с ребёнком) или не платил вовсе (по умолчанию или для отдельных расходов). Об этом часто просят в других приложениях такого рода, но так и не сделали.</string>
     <!-- ==AUTO== Automatically translated -->
-    <string name="about_privacy">PBill не использует ни учётную запись, ни сетевое подключение и не отслеживает вас. Никаких уведомлений: PBill никогда вас не беспокоит.</string>
+    <string name="about_privacy">PBill намеренно прост: без рекламы, без учётной записи, без сетевого подключения, без особых разрешений, без отслеживания и ничего не работает в фоне. И он вас не беспокоит: никаких уведомлений.</string>
     <!-- ==AUTO== Automatically translated -->
     <string name="about_credits">Разработано с помощью Claude Code.</string>
 </resources>

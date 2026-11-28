@@ -1,0 +1,4 @@
+- Zwei Währungen pro Abrechnung, für die Zahlungen und für die Teilnehmer, mit Wechselkurs: Beträge werden auch umgerechnet angezeigt, auf dem Bildschirm und im PDF-Bericht
+- Rückzahlungen in der Währung der Teilnehmer (Standard) oder der Zahlungen
+- PDF-Bericht: Kategorie-Symbole vor den Titeln der Ausgaben (in den Einstellungen abschaltbar)
+- In der Liste der Abrechnungen: zweimal Zurück zum Beenden

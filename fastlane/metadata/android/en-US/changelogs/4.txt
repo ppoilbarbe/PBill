@@ -1,0 +1,4 @@
+- Two currencies per tab, for the payments and for the participants, with their exchange rate: amounts are also shown converted, on screen and in the PDF report
+- Reimbursements in the participants' currency (by default) or in the payment currency
+- PDF report: category icons before the expense titles (can be turned off in the settings)
+- On the list of tabs, back asks to press again, then quits

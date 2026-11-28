@@ -29,17 +29,35 @@ interface PBillDao {
     suspend fun deleteGroup(id: String)
 
     /**
-     * Renames a group and changes its currency; [rescale] maps every stored amount from the old
-     * currency minor unit to the new one.
+     * Renames a group and changes its currencies; [rescale] maps every stored amount from the
+     * minor unit of its old currency (payment or participants') to the one of the new currency.
      */
     @Transaction
-    suspend fun updateGroup(id: String, name: String, currency: String, rescale: (Long, String, String) -> Long) {
+    suspend fun updateGroup(
+        id: String,
+        name: String,
+        currency: String,
+        memberCurrency: String,
+        exchangeRate: String,
+        rescale: (Long, String, String) -> Long,
+    ) {
         val group = getGroup(id) ?: return
-        if (group.currency != currency) {
+        if (group.currency != currency || group.memberCurrency != memberCurrency) {
             val expenses = getExpenses(id)
-            updateExpenses(expenses.map { it.copy(amountMinor = rescale(it.amountMinor, group.currency, currency)) })
+            updateExpenses(
+                expenses.map {
+                    val amount = if (it.inMemberCurrency) {
+                        rescale(it.amountMinor, group.memberCurrency, memberCurrency)
+                    } else {
+                        rescale(it.amountMinor, group.currency, currency)
+                    }
+                    it.copy(amountMinor = amount)
+                },
+            )
         }
-        upsertGroup(group.copy(name = name, currency = currency))
+        upsertGroup(
+            group.copy(name = name, currency = currency, memberCurrency = memberCurrency, exchangeRate = exchangeRate),
+        )
     }
 
     // ── Members ─────────────────────────────────────────────────────────────

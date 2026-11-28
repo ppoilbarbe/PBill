@@ -1,16 +1,18 @@
-PBill splits shared expenses between friends, family or housemates, for a holiday, a shared flat or an evening out. Its specificity: each member has a <b>weight</b>, so that one payer can stand for a whole household.
+PBill splits shared expenses between friends, family or housemates, for a holiday, a shared flat or an evening out. Its advantage over other similar apps: each member has a <b>weight</b>, so that one payer can stand for a whole household.
 
 <ul>
-<li>A person counts for 1, a couple for 2, a couple with a child for 2.5 or 3…</li>
-<li>Someone who takes part without paying (a guest, a child) can have a weight of 0.</li>
+<li>A person counts for 1, a couple for 2, an adult with a child for 1.5, a couple with a child for 2.5 or 3…</li>
+<li>Someone who does not share the costs (a guest, a child) can have a weight of 0, by default or expense by expense.</li>
 </ul>
 
-PBill is <b>deliberately simple</b>: no account, no cloud, no ads, no statistics or charts, just the expenses and who owes what. It still tries to cover every way of sharing costs: uneven shares, people joining along the way, someone who only pays for part of the expenses, reimbursements between members.
+This is often requested for other apps of this kind but never done (yet it is not complicated).
+
+The other advantage is that PBill is <b>deliberately simple</b>, without the usual bells and whistles: no ads, no account, no network connection, no weird permission (in fact no specific permission at all), no tracking and nothing running in the background. No cloud, statistics or charts either, just the expenses and who owes what. It still tries to cover every way of sharing costs: uneven shares, people joining along the way, someone who only pays for part of the expenses, reimbursements between members.
 
 <b>Features</b>
 
 <ul>
-<li><b>Tabs</b>: one tab per shared budget (a trip, a flat…), each with its own currency.</li>
+<li><b>Tabs</b>: one tab per shared budget (a trip, a flat…), each with the currency of its payments and the currency of its participants, with their exchange rate: on holiday in England, expenses in pounds are also shown in euros.</li>
 <li><b>Members</b> with a default weight and a participation period (start and optional end date): new expenses are shared by default between the members taking part on their date.</li>
 <li><b>Expenses</b> split proportionally to the weights. Weights can be changed or members left out for a single expense, with a live preview of each share.</li>
 <li><b>Categories</b>: an optional category per expense (groceries, restaurant, accommodation, car, travel…), shown as an icon.</li>
@@ -23,4 +25,4 @@ PBill is <b>deliberately simple</b>: no account, no cloud, no ads, no statistics
 
 <b>Privacy</b>
 
-No account, no network access, no tracking, no notifications, no permission: the data stays on the device and only leaves it when you share a PDF report or export a backup yourself.
+The data stays on the device and only leaves it when you share a PDF report or export a backup yourself. And PBill leaves you alone: no notifications.

@@ -39,8 +39,8 @@ android {
         applicationId = "net.cardolan.pbill"
         minSdk = 31
         targetSdk = 36
-        versionCode = 3
-        versionName = "0.3.0"
+        versionCode = 4
+        versionName = "0.4.0"
     }
 
     signingConfigs {
@@ -55,6 +55,10 @@ android {
     }
 
     buildTypes {
+        // Own id, hence own data and no signature clash: installs next to the release build
+        debug {
+            applicationIdSuffix = ".debug"
+        }
         release {
             isMinifyEnabled = true
             isShrinkResources = true

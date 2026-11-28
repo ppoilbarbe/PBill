@@ -1,16 +1,18 @@
-PBill reparte los gastos comunes entre amigos, en familia o entre compañeros de piso, para unas vacaciones, un piso compartido o una noche de salida. Su particularidad: cada miembro tiene un <b>peso</b>, de modo que una sola persona puede pagar por todo un hogar.
+PBill reparte los gastos comunes entre amigos, en familia o entre compañeros de piso, para unas vacaciones, un piso compartido o una noche de salida. Su ventaja frente a otras aplicaciones similares: cada miembro tiene un <b>peso</b>, de modo que una sola persona puede pagar por todo un hogar.
 
 <ul>
-<li>Una persona cuenta 1, una pareja 2, una pareja con un hijo 2,5 o 3…</li>
-<li>Quien participa sin pagar (un invitado, un niño) puede tener un peso de 0.</li>
+<li>Una persona cuenta 1, una pareja 2, un adulto con un hijo 1,5, una pareja con un hijo 2,5 o 3…</li>
+<li>Quien no participa en los gastos (un invitado, un niño) puede tener un peso de 0, por defecto o gasto por gasto.</li>
 </ul>
 
-PBill es <b>sencilla a propósito</b>: sin cuenta, sin nube, sin anuncios, sin estadísticas ni gráficos, solo los gastos y quién debe qué. Aun así intenta cubrir todas las formas de compartir gastos: partes desiguales, personas que se unen por el camino, alguien que solo paga una parte de los gastos, reembolsos entre miembros.
+Es algo que se pide a menudo en otras aplicaciones de este tipo, pero nunca se ha hecho (y no es complicado).
+
+La otra ventaja es que PBill es <b>sencilla a propósito</b>, sin todos los adornos habituales: sin publicidad, sin cuenta, sin conexión a la red, sin permisos extraños (de hecho, sin ningún permiso específico), sin seguimiento y sin nada que se ejecute en segundo plano. Tampoco hay nube, estadísticas ni gráficos, solo los gastos y quién debe qué. Aun así intenta cubrir todas las formas de compartir gastos: partes desiguales, personas que se unen por el camino, alguien que solo paga una parte de los gastos, reembolsos entre miembros.
 
 <b>Funciones</b>
 
 <ul>
-<li><b>Cuentas</b>: una cuenta por presupuesto común (un viaje, un piso…), cada una con su propia moneda.</li>
+<li><b>Cuentas</b>: una cuenta por presupuesto común (un viaje, un piso…), cada una con la moneda de sus pagos y la de sus participantes, con su tipo de cambio: de vacaciones en Inglaterra, los gastos en libras también se muestran en euros.</li>
 <li><b>Miembros</b> con un peso por defecto y un periodo de participación (fecha de inicio y fecha de fin opcional): los nuevos gastos se reparten por defecto entre los miembros presentes en su fecha.</li>
 <li><b>Gastos</b> repartidos en proporción a los pesos. Se pueden cambiar los pesos o excluir miembros en un solo gasto, con una vista previa inmediata de cada parte.</li>
 <li><b>Categorías</b>: una categoría opcional por gasto (compras, restaurante, alojamiento, coche, viaje…), mostrada como icono.</li>
@@ -23,4 +25,4 @@ PBill es <b>sencilla a propósito</b>: sin cuenta, sin nube, sin anuncios, sin e
 
 <b>Privacidad</b>
 
-Sin cuenta, sin acceso a la red, sin seguimiento, sin notificaciones, sin permisos: los datos se quedan en el dispositivo y solo salen de él cuando compartes tú mismo un informe PDF o exportas una copia de seguridad.
+Los datos se quedan en el dispositivo y solo salen de él cuando compartes tú mismo un informe PDF o exportas una copia de seguridad. Y PBill te deja tranquilo: ninguna notificación.

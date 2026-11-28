@@ -38,6 +38,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.launch
 import net.cardolan.pbill.R
+import net.cardolan.pbill.domain.TabCurrencies
 import net.cardolan.pbill.data.Repository
 import net.cardolan.pbill.data.Settings
 
@@ -124,7 +125,9 @@ fun GroupsScreen(
                 items(list, key = { it.id }) { group ->
                     ListItem(
                         headlineContent = { Text(group.name) },
-                        supportingContent = { Text(group.currency) },
+                        supportingContent = {
+                            Text(if (group.currency == group.memberCurrency) group.currency else "${group.currency} → ${group.memberCurrency}")
+                        },
                         modifier = Modifier.clickable { onOpenGroup(group.id) },
                     )
                     HorizontalDivider()
@@ -138,11 +141,12 @@ fun GroupsScreen(
             title = stringResource(R.string.group_new_title),
             confirmLabel = stringResource(R.string.action_create),
             initialName = "",
-            initialCurrency = defaultCurrency,
+            // The participants' default currency is also the one of the payments, until changed
+            initialCurrencies = TabCurrencies.single(defaultCurrency),
             onDismiss = { showCreate = false },
-            onConfirm = { name, currency ->
+            onConfirm = { name, currencies ->
                 showCreate = false
-                viewModel.createGroup(name, currency, onOpenGroup)
+                viewModel.createGroup(name, currencies, onOpenGroup)
             },
         )
     }

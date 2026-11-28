@@ -28,10 +28,58 @@ class BackupJsonTest {
 
     private val flat = TabBackup(GroupEntity("g2", "Flat", "JPY", 2_000L), emptyList(), emptyList(), emptyList())
 
+    private val london = TabBackup(
+        GroupEntity("g3", "London", "GBP", 3_000L, memberCurrency = "EUR", exchangeRate = "1.17"),
+        listOf(
+            MemberEntity("m3", "g3", "Dan", 100, 3_001L, startDate = 20_000 * day),
+            MemberEntity("m4", "g3", "Eve", 100, 3_002L, startDate = 20_000 * day),
+        ),
+        listOf(
+            ExpenseEntity("e3", "g3", "Pub", 2_500L, "m3", 20_001 * day, ExpenseKind.EXPENSE, 3_003L),
+            ExpenseEntity("e4", "g3", "", 1_463L, "m4", 20_002 * day, ExpenseKind.TRANSFER, 3_004L, inMemberCurrency = true),
+        ),
+        listOf(
+            ShareEntity("e3", "m3", 100),
+            ShareEntity("e3", "m4", 100),
+            ShareEntity("e4", "m3", 100),
+        ),
+    )
+
     @Test
     fun roundTripKeepsEverything() {
-        val decoded = BackupJson.decode(BackupJson.encode(listOf(trip, flat)))
-        assertEquals(listOf(trip, flat), decoded)
+        val decoded = BackupJson.decode(BackupJson.encode(listOf(trip, flat, london)))
+        assertEquals(listOf(trip, flat, london), decoded)
+    }
+
+    @Test
+    fun version1TabsAreInTheirCurrencyForTheParticipants() {
+        val json = JSONObject(BackupJson.encode(listOf(trip)))
+        json.put("version", 1)
+        val tab = json.getJSONArray("tabs").getJSONObject(0)
+        tab.remove("memberCurrency")
+        tab.remove("exchangeRate")
+        tab.getJSONArray("expenses").getJSONObject(1).remove("inMemberCurrency")
+        val decoded = BackupJson.decode(json.toString()).single()
+        assertEquals("EUR", decoded.group.memberCurrency)
+        assertEquals("1", decoded.group.exchangeRate)
+        assertEquals(false, decoded.expenses[1].inMemberCurrency)
+    }
+
+    @Test
+    fun exchangeRateIsRequiredOnlyBetweenDifferentCurrencies() {
+        val single = JSONObject(BackupJson.encode(listOf(trip)))
+        single.getJSONArray("tabs").getJSONObject(0).put("exchangeRate", "nonsense")
+        assertEquals("1", BackupJson.decode(single.toString()).single().group.exchangeRate)
+
+        listOf(null, "0", "-1", "1,17", "abc").forEach { rate ->
+            val json = JSONObject(BackupJson.encode(listOf(london)))
+            val tab = json.getJSONArray("tabs").getJSONObject(0)
+            if (rate == null) tab.remove("exchangeRate") else tab.put("exchangeRate", rate)
+            assertThrows("rate $rate", BackupFormatException::class.java) { BackupJson.decode(json.toString()) }
+        }
+        val json = JSONObject(BackupJson.encode(listOf(london)))
+        json.getJSONArray("tabs").getJSONObject(0).put("memberCurrency", "XYZW")
+        assertThrows(BackupFormatException::class.java) { BackupJson.decode(json.toString()) }
     }
 
     @Test
@@ -109,7 +157,7 @@ class BackupJsonTest {
             "not json at all",
             "[]",
             valid.replace("\"pbill\"", "\"other\""),
-            valid.replace("\"version\": 1", "\"version\": ${BackupJson.VERSION + 1}"),
+            valid.replace("\"version\": ${BackupJson.VERSION}", "\"version\": ${BackupJson.VERSION + 1}"),
             valid.replace("\"payerId\": \"m2\"", "\"payerId\": \"nobody\""),
             valid.replace("\"EUR\"", "\"XYZW\""),
             valid.replace("\"2024-10-14\"", "\"14/10/2024\""),

@@ -1,0 +1,4 @@
+- Hai loại tiền tệ cho mỗi sổ, của các khoản thanh toán và của người tham gia, kèm tỷ giá: số tiền cũng được hiển thị sau khi quy đổi, trên màn hình và trong báo cáo PDF
+- Hoàn tiền bằng tiền tệ của người tham gia (mặc định) hoặc tiền tệ thanh toán
+- Báo cáo PDF: biểu tượng danh mục trước tiêu đề khoản chi (có thể tắt trong cài đặt)
+- Trong danh sách sổ, nhấn Quay lại lần nữa để thoát

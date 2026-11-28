@@ -1,9 +1,13 @@
 package net.cardolan.pbill.data
 
+import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.ForeignKey
 import androidx.room.Index
 import androidx.room.PrimaryKey
+import net.cardolan.pbill.domain.ExchangeRate
+import net.cardolan.pbill.domain.TabCurrencies
+import java.math.BigDecimal
 
 /** Values of [ExpenseEntity.kind]. */
 object ExpenseKind {
@@ -20,10 +24,22 @@ object ExpenseKind {
 data class GroupEntity(
     @PrimaryKey val id: String,
     val name: String,
-    /** ISO 4217 code; all amounts of the group are in its minor unit. */
+    /** ISO 4217 code of the payments; all amounts of the group are in its minor unit. */
     val currency: String,
     val createdAt: Long,
-)
+    /** ISO 4217 code of the participants' money; amounts are also shown in it when it differs. */
+    @ColumnInfo(defaultValue = "")
+    val memberCurrency: String = currency,
+    /**
+     * Value of 1 [currency] unit in [memberCurrency] units, as plain decimal text ("1.17").
+     * Only used to show converted amounts, which are never stored: changing it loses nothing.
+     */
+    @ColumnInfo(defaultValue = "1")
+    val exchangeRate: String = "1",
+) {
+    val currencies: TabCurrencies
+        get() = TabCurrencies(currency, memberCurrency, ExchangeRate.fromStorage(exchangeRate) ?: BigDecimal.ONE)
+}
 
 @Entity(
     tableName = "members",
@@ -79,6 +95,13 @@ data class ExpenseEntity(
     val createdAt: Long,
     /** [net.cardolan.pbill.domain.ExpenseCategory] name; always NONE for transfers. */
     val category: String = "NONE",
+    /**
+     * Whether [amountMinor] is in the participants' currency of the group (the usual case for a
+     * reimbursement) rather than in its payment currency; always false for expenses. Balances
+     * convert it at the current exchange rate.
+     */
+    @ColumnInfo(defaultValue = "0")
+    val inMemberCurrency: Boolean = false,
 )
 
 /**

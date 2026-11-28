@@ -1,0 +1,221 @@
+{
+  "format": "pbill",
+  "version": 2,
+  "tabs": [
+    {
+      "id": "5c84c975-5875-449a-bdb5-3d95ca014ed4",
+      "name": "Un tour à Londres",
+      "currency": "GBP",
+      "memberCurrency": "EUR",
+      "exchangeRate": "1.19735072",
+      "createdAt": 1795889326470,
+      "members": [
+        {
+          "id": "cf3bf96d-ec8b-4a4a-9777-e20fc9878dbb",
+          "name": "Alice",
+          "weight": 100,
+          "createdAt": 1795889613851,
+          "startDate": "2026-12-21",
+          "endDate": null
+        },
+        {
+          "id": "a342f30d-af12-4abc-8452-e80d3be342fd",
+          "name": "Lucas",
+          "weight": 150,
+          "createdAt": 1795889663767,
+          "startDate": "2026-12-21",
+          "endDate": null
+        },
+        {
+          "id": "cc4ef31a-cf47-4a84-b049-92faf6c7101b",
+          "name": "Rose",
+          "weight": 200,
+          "createdAt": 1795889682505,
+          "startDate": "2026-12-22",
+          "endDate": null
+        },
+        {
+          "id": "0a7538e1-3d52-47c7-a335-d96241fc9083",
+          "name": "Paul",
+          "weight": 0,
+          "createdAt": 1795889705731,
+          "startDate": "2026-12-22",
+          "endDate": "2026-12-24"
+        }
+      ],
+      "expenses": [
+        {
+          "id": "f8f2d737-b4d1-4acb-acf9-d375aac58fa6",
+          "title": "Hôtel",
+          "amountMinor": 45000,
+          "payerId": "cf3bf96d-ec8b-4a4a-9777-e20fc9878dbb",
+          "date": "2026-12-21",
+          "kind": "EXPENSE",
+          "category": "ACCOMMODATION",
+          "inMemberCurrency": false,
+          "createdAt": 1795889834932,
+          "shares": [
+            {
+              "memberId": "a342f30d-af12-4abc-8452-e80d3be342fd",
+              "weight": 150
+            },
+            {
+              "memberId": "cc4ef31a-cf47-4a84-b049-92faf6c7101b",
+              "weight": 200
+            },
+            {
+              "memberId": "cf3bf96d-ec8b-4a4a-9777-e20fc9878dbb",
+              "weight": 100
+            }
+          ]
+        },
+        {
+          "id": "a3216dcc-9e80-4056-a073-5d0dc6495895",
+          "title": "Restaurant",
+          "amountMinor": 4431,
+          "payerId": "a342f30d-af12-4abc-8452-e80d3be342fd",
+          "date": "2026-12-21",
+          "kind": "EXPENSE",
+          "category": "RESTAURANT",
+          "inMemberCurrency": false,
+          "createdAt": 1795889970424,
+          "shares": [
+            {
+              "memberId": "a342f30d-af12-4abc-8452-e80d3be342fd",
+              "weight": 150
+            },
+            {
+              "memberId": "cf3bf96d-ec8b-4a4a-9777-e20fc9878dbb",
+              "weight": 100
+            }
+          ]
+        },
+        {
+          "id": "ea72591e-39f4-4dc5-9868-b2622fceab83",
+          "title": "Pizzeria",
+          "amountMinor": 5582,
+          "payerId": "0a7538e1-3d52-47c7-a335-d96241fc9083",
+          "date": "2026-12-22",
+          "kind": "EXPENSE",
+          "category": "RESTAURANT",
+          "inMemberCurrency": false,
+          "createdAt": 1795890064144,
+          "shares": [
+            {
+              "memberId": "0a7538e1-3d52-47c7-a335-d96241fc9083",
+              "weight": 100
+            },
+            {
+              "memberId": "a342f30d-af12-4abc-8452-e80d3be342fd",
+              "weight": 150
+            },
+            {
+              "memberId": "cc4ef31a-cf47-4a84-b049-92faf6c7101b",
+              "weight": 200
+            },
+            {
+              "memberId": "cf3bf96d-ec8b-4a4a-9777-e20fc9878dbb",
+              "weight": 100
+            }
+          ]
+        },
+        {
+          "id": "696c5cbd-58c1-4967-89db-8460c6842ed4",
+          "title": "Musée",
+          "amountMinor": 1798,
+          "payerId": "cf3bf96d-ec8b-4a4a-9777-e20fc9878dbb",
+          "date": "2026-12-23",
+          "kind": "EXPENSE",
+          "category": "LEISURE",
+          "inMemberCurrency": false,
+          "createdAt": 1795890150642,
+          "shares": [
+            {
+              "memberId": "0a7538e1-3d52-47c7-a335-d96241fc9083",
+              "weight": 100
+            },
+            {
+              "memberId": "a342f30d-af12-4abc-8452-e80d3be342fd",
+              "weight": 150
+            },
+            {
+              "memberId": "cc4ef31a-cf47-4a84-b049-92faf6c7101b",
+              "weight": 200
+            },
+            {
+              "memberId": "cf3bf96d-ec8b-4a4a-9777-e20fc9878dbb",
+              "weight": 100
+            }
+          ]
+        },
+        {
+          "id": "c38c2afd-c680-42e7-a5a1-1ea3c221df66",
+          "title": "Bar",
+          "amountMinor": 2400,
+          "payerId": "cf3bf96d-ec8b-4a4a-9777-e20fc9878dbb",
+          "date": "2026-12-23",
+          "kind": "EXPENSE",
+          "category": "BAR",
+          "inMemberCurrency": false,
+          "createdAt": 1795890285423,
+          "shares": [
+            {
+              "memberId": "a342f30d-af12-4abc-8452-e80d3be342fd",
+              "weight": 100
+            },
+            {
+              "memberId": "cf3bf96d-ec8b-4a4a-9777-e20fc9878dbb",
+              "weight": 100
+            }
+          ]
+        },
+        {
+          "id": "342ca4fd-ebec-49cd-bf4d-21f7bad9c5cc",
+          "title": "Taxi",
+          "amountMinor": 7599,
+          "payerId": "cc4ef31a-cf47-4a84-b049-92faf6c7101b",
+          "date": "2026-12-23",
+          "kind": "EXPENSE",
+          "category": "CAR",
+          "inMemberCurrency": false,
+          "createdAt": 1795890372181,
+          "shares": [
+            {
+              "memberId": "0a7538e1-3d52-47c7-a335-d96241fc9083",
+              "weight": 100
+            },
+            {
+              "memberId": "a342f30d-af12-4abc-8452-e80d3be342fd",
+              "weight": 150
+            },
+            {
+              "memberId": "cc4ef31a-cf47-4a84-b049-92faf6c7101b",
+              "weight": 200
+            },
+            {
+              "memberId": "cf3bf96d-ec8b-4a4a-9777-e20fc9878dbb",
+              "weight": 100
+            }
+          ]
+        },
+        {
+          "id": "578fa1ab-aaff-4a56-a791-1edc647be97f",
+          "title": "",
+          "amountMinor": 5000,
+          "payerId": "a342f30d-af12-4abc-8452-e80d3be342fd",
+          "date": "2026-12-26",
+          "kind": "TRANSFER",
+          "category": "NONE",
+          "inMemberCurrency": true,
+          "createdAt": 1795890781627,
+          "shares": [
+            {
+              "memberId": "cf3bf96d-ec8b-4a4a-9777-e20fc9878dbb",
+              "weight": 100
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

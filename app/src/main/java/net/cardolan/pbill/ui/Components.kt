@@ -1,6 +1,7 @@
 package net.cardolan.pbill.ui
 
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -22,12 +23,15 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import net.cardolan.pbill.R
 import net.cardolan.pbill.data.MemberEntity
 import net.cardolan.pbill.domain.Currencies
+import net.cardolan.pbill.domain.TabCurrencies
 import java.util.Locale
 
 @Composable
@@ -39,6 +43,28 @@ fun EmptyHint(text: String, modifier: Modifier = Modifier) {
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
         )
+    }
+}
+
+/**
+ * Amount in its currency, the payment one unless [inMembers], with the amount converted to the
+ * other currency right under it, smaller, when the two currencies differ.
+ */
+@Composable
+fun AmountText(
+    minor: Long,
+    currencies: TabCurrencies,
+    modifier: Modifier = Modifier,
+    inMembers: Boolean = false,
+    color: Color = Color.Unspecified,
+    fontWeight: FontWeight? = null,
+) {
+    val (own, other) = currencies.amounts(minor, inMembers)
+    Column(modifier, horizontalAlignment = Alignment.End) {
+        Text(own, color = color, fontWeight = fontWeight)
+        other?.let {
+            Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
     }
 }
 
