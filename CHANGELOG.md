@@ -6,8 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- Simplified Chinese and Brazilian Portuguese translations of the app and
+  of its store description (automatic, pending review)
+- Store description: the list of languages is sorted alphabetically in each
+  language
+
 ### Changed
 
+- Google Play: every language is installed with the app, not only those of
+  the device at install time
 - CI: Gradle distribution, plugins and dependencies cached between runs
   (`gradle/actions/setup-gradle`), so that a Maven repository hiccup no
   longer fails the build of a tag

@@ -82,6 +82,14 @@ android {
         includeInBundle = false
     }
 
+    // Google Play: ship every language with the app (they weigh a few KB), as
+    // F-Droid does, instead of only those of the device at install time
+    bundle {
+        language {
+            enableSplit = false
+        }
+    }
+
     buildFeatures {
         compose = true
     }

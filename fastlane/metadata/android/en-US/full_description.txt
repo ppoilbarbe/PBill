@@ -20,7 +20,7 @@ The other advantage is that PBill is <b>deliberately simple</b>, without the usu
 <li><b>Balances</b> of every member and <b>suggested reimbursements</b>, recorded as paid in one tap; manual reimbursements between members.</li>
 <li><b>PDF report</b> of the amounts paid, due and reimbursed, the remaining reimbursements and all the expenses, to view or share.</li>
 <li><b>Backup</b>: export of every tab to a JSON file, kept even if the app is uninstalled, and import of such a file.</li>
-<li><b>Languages</b>: English, French, German, Spanish, Italian, Russian and Vietnamese.</li>
+<li><b>Languages</b>: Chinese (Simplified), English, French, German, Italian, Portuguese (Brazil), Russian, Spanish, Vietnamese.</li>
 </ul>
 
 <b>Privacy</b>

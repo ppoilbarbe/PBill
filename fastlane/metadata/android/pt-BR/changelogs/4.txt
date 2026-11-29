@@ -1,0 +1,4 @@
+- Duas moedas por conta, a dos pagamentos e a dos participantes, com a taxa de câmbio: os valores também são exibidos convertidos, na tela e no relatório PDF
+- Reembolsos na moeda dos participantes (por padrão) ou na moeda dos pagamentos
+- Relatório PDF: ícones de categoria antes dos títulos das despesas (podem ser desativados nas configurações)
+- Na lista de contas, Voltar pede para pressionar novamente e depois sai

@@ -1,0 +1,28 @@
+O PBill divide despesas em grupo entre amigos, família ou colegas de casa, em uma viagem de férias, um apartamento compartilhado ou uma saída à noite. Sua vantagem sobre outros apps parecidos: cada membro tem um <b>peso</b>, para que uma pessoa que paga possa representar uma família inteira.
+
+<ul>
+<li>Uma pessoa conta como 1, um casal como 2, um adulto com uma criança como 1,5, um casal com um filho como 2,5 ou 3…</li>
+<li>Quem não participa dos custos (um convidado, uma criança) pode ter peso 0, por padrão ou despesa por despesa.</li>
+</ul>
+
+Isso é muito pedido em outros apps do gênero, mas nunca foi feito (e nem é complicado).
+
+A outra vantagem é que o PBill é <b>simples de propósito</b>, sem os penduricalhos de sempre: sem anúncios, sem conta de usuário, sem conexão de rede, sem permissões estranhas (na verdade, sem nenhuma permissão especial), sem rastreamento e nada rodando em segundo plano. Também não há nuvem, estatísticas nem gráficos, só as despesas e quem deve quanto a quem. Ainda assim, ele tenta cobrir todas as formas de dividir custos: partes desiguais, pessoas que entram no meio do caminho, alguém que paga só uma parte das despesas, reembolsos entre membros.
+
+<b>Recursos</b>
+
+<ul>
+<li><b>Contas</b>: uma conta por orçamento compartilhado (uma viagem, um apartamento…), cada uma com a moeda dos pagamentos e a moeda dos participantes, com a taxa de câmbio entre elas: em férias na Inglaterra, as despesas em libras também são exibidas em reais.</li>
+<li><b>Membros</b> com um peso padrão e um período de participação (data de início e data de fim opcional): novas despesas são divididas por padrão entre os membros que participam na data delas.</li>
+<li><b>Despesas</b> divididas proporcionalmente aos pesos. É possível alterar os pesos ou deixar membros de fora em uma única despesa, com uma prévia em tempo real de cada parte.</li>
+<li><b>Categorias</b>: uma categoria opcional por despesa (mercado, restaurante, hospedagem, carro, viagem…), exibida como ícone.</li>
+<li><b>Valores exatos</b>: cada divisão soma exatamente o valor da despesa, até o centavo.</li>
+<li><b>Saldos</b> de cada membro e <b>reembolsos sugeridos</b>, registrados como pagos com um toque; reembolsos manuais entre membros.</li>
+<li><b>Relatório PDF</b> com os valores pagos, devidos e reembolsados, os reembolsos pendentes e todas as despesas, para visualizar ou compartilhar.</li>
+<li><b>Backup</b>: exportação de todas as contas para um arquivo JSON, mantido mesmo se o app for desinstalado, e importação desse arquivo.</li>
+<li><b>Idiomas</b>: alemão, chinês simplificado, espanhol, francês, inglês, italiano, português do Brasil, russo, vietnamita.</li>
+</ul>
+
+<b>Privacidade</b>
+
+Os dados ficam no aparelho e só saem dele quando você mesmo compartilha um relatório PDF ou exporta um backup. E o PBill deixa você em paz: nenhuma notificação.

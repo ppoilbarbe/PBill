@@ -20,7 +20,7 @@ L’altro vantaggio è che PBill è <b>volutamente semplice</b>, senza tutti i f
 <li><b>Saldi</b> di ogni membro e <b>rimborsi suggeriti</b>, registrati come pagati con un tocco; rimborsi manuali tra membri.</li>
 <li><b>Rapporto PDF</b> degli importi pagati, dovuti e rimborsati, dei rimborsi rimanenti e di tutte le spese, da consultare o condividere.</li>
 <li><b>Backup</b>: esportazione di tutti i conti in un file JSON, conservato anche se l’app viene disinstallata, e importazione di tale file.</li>
-<li><b>Lingue</b>: inglese, francese, tedesco, spagnolo, italiano, russo e vietnamita.</li>
+<li><b>Lingue</b>: cinese semplificato, francese, inglese, italiano, portoghese brasiliano, russo, spagnolo, tedesco, vietnamita.</li>
 </ul>
 
 <b>Privacy</b>

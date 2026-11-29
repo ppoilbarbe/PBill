@@ -58,8 +58,8 @@ part of the expenses, reimbursements between members.
 - **Settings**: default currency of the participants (also the payment
   currency suggested for a new tab), an option to reopen the last
   tab at startup, and an option to show the category icons in the PDF report.
-- **Languages**: English, French, German, Spanish, Italian, Russian and
-  Vietnamese.
+- **Languages**: Chinese (Simplified), English, French, German, Italian,
+  Portuguese (Brazil), Russian, Spanish, Vietnamese.
 - **Privacy**: the data stays on the device, and only leaves it in the PDF
   reports and backups you share or export yourself (see the
   [privacy policy](PRIVACY.md)).

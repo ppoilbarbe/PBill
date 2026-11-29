@@ -20,7 +20,7 @@ Tính năng này thường được yêu cầu ở các ứng dụng cùng loạ
 <li><b>Số dư</b> của từng thành viên và <b>gợi ý hoàn tiền</b>, ghi nhận đã trả chỉ với một chạm; hoàn tiền thủ công giữa các thành viên.</li>
 <li><b>Báo cáo PDF</b> về số tiền đã trả, phải trả và đã hoàn, các khoản hoàn còn lại và mọi khoản chi, để xem hoặc chia sẻ.</li>
 <li><b>Sao lưu</b>: xuất tất cả sổ chi tiêu ra tệp JSON, vẫn được giữ lại kể cả khi gỡ ứng dụng, và nhập lại tệp đó.</li>
-<li><b>Ngôn ngữ</b>: tiếng Anh, tiếng Pháp, tiếng Đức, tiếng Tây Ban Nha, tiếng Ý, tiếng Nga và tiếng Việt.</li>
+<li><b>Ngôn ngữ</b>: tiếng Anh, tiếng Bồ Đào Nha (Brasil), tiếng Đức, tiếng Nga, tiếng Pháp, tiếng Tây Ban Nha, tiếng Trung giản thể, tiếng Việt, tiếng Ý.</li>
 </ul>
 
 <b>Quyền riêng tư</b>

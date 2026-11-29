@@ -1,0 +1,4 @@
+- Novas categorias: combustível/energia e pedágios
+- Exportação e importação de todas as contas (backup JSON, mantido mesmo se o app for desinstalado)
+- Reabrir a última conta: agora reabre mesmo quando o app foi fechado a partir da lista de contas
+- Dois membros de uma conta não podem mais ter o mesmo nome

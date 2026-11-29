@@ -1,0 +1,306 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Actions -->
+    <!-- ==AUTO== Automatically translated -->
+    <string name="action_new_group">新建账本</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="action_add_expense">添加支出</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="action_add_member">添加成员</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="action_record_transfer">记录还款</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="action_mark_paid">标记为已付</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="action_save">保存</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="action_create">创建</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="action_cancel">取消</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="action_delete">删除</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="action_delete_group">删除账本</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="action_edit_group">编辑账本</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="action_back">返回</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="action_ok">确定</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="discard_title">放弃更改？</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="discard_message">您的更改尚未保存。</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="action_discard">放弃</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="action_keep_editing">继续编辑</string>
+
+    <!-- Tabs (expense groups) -->
+    <!-- ==AUTO== Automatically translated -->
+    <string name="groups_empty">还没有账本。创建一个账本即可开始分摊支出。</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="press_back_again">再按一次返回键退出</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="group_new_title">新建账本</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="group_name">账本名称</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="group_payment_currency">支付货币</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="group_member_currency">参与者货币</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="group_member_currency_help">参与者资金所用的货币：金额也会以该货币显示。</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="group_exchange_rate">汇率</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="group_exchange_rate_help">修改其中一个值会同时更新另一个。金额始终以支付货币保存：修改汇率不会丢失任何数据。</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="group_delete_title">删除此账本？</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="group_delete_message">其所有成员、支出和还款都将被永久删除。</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="group_currency_not_converted">金额保持原样，不会换算。</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="group_currency_rounded">金额将按该货币的精度四舍五入。</string>
+
+    <!-- Tab screen sections -->
+    <!-- ==AUTO== Automatically translated -->
+    <string name="tab_expenses">支出</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="tab_balances">余额</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="tab_members">成员</string>
+
+    <!-- Expenses list -->
+    <!-- ==AUTO== Automatically translated -->
+    <string name="total_spent">总支出：%1$s</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="expenses_empty">还没有支出。</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="paid_by">由 %1$s 支付 · %2$s</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="transfer_label">%1$s → %2$s</string>
+
+    <!-- Balances -->
+    <!-- ==AUTO== Automatically translated -->
+    <string name="balances_header">余额</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="settlements_header">建议的还款</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="settlements_none">所有人都已结清。</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="transfers_header">已完成的还款</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="transfers_none">还没有还款。</string>
+
+    <!-- Members -->
+    <!-- ==AUTO== Automatically translated -->
+    <string name="members_empty">还没有成员。请添加分摊支出的人或家庭。</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="member_weight">权重 %1$s</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="member_total_weight">总权重：%1$s</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="member_new_title">新成员</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="member_edit_title">编辑成员</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="member_name">名称</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="member_weight_label">权重</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="member_weight_help">分摊支出的份额：1 表示一人，2 表示一对伴侣，2.5 表示一对带一个孩子的伴侣……0 表示在场但默认不付钱的人。</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="member_start_label">开始：%1$s</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="member_end_label">结束：%1$s</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="member_end_none">结束：无</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="action_clear_end_date">移除结束日期</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="error_member_dates">结束日期不能早于开始日期。</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="error_member_name_taken">此账本中已有其他成员使用该名称。</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="member_dates_help">新支出默认在这两个日期之间分摊；已记录的支出不会改变。</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="member_period_from">自 %1$s 起</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="member_period_range">%1$s 至 %2$s</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="member_in_use">该成员已被支出或还款使用，无法删除。</string>
+
+    <!-- Expense editor -->
+    <!-- ==AUTO== Automatically translated -->
+    <string name="expense_new_title">新支出</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="expense_edit_title">编辑支出</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="transfer_new_title">新还款</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="transfer_edit_title">编辑还款</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="expense_title">标题</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="expense_amount">金额</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="expense_paid_by">付款人</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="transfer_from">从</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="transfer_to">给</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="transfer_currency">还款货币</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="transfer_currency_members">%1$s（参与者）</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="transfer_currency_payment">%1$s（支付）</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="expense_date">日期：%1$s</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="expense_category">类别</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="category_none">无</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="category_groceries">食品杂货</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="category_restaurant">餐厅</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="category_bar">酒吧和饮品</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="category_accommodation">住宿</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="category_car">汽车</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="category_fuel">燃油/能源</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="category_tolls">通行费</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="category_travel">交通出行</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="category_leisure">休闲娱乐</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="category_housing">住房</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="category_bills">账单</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="category_health">医疗健康</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="category_gifts">礼物</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="expense_split_header">分摊对象</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="expense_split_help">每人的份额与权重成正比。权重默认为成员的权重，可仅针对此笔支出进行修改。未勾选的成员与权重为 0 的成员一样，不承担此笔支出。</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="expense_delete_title">删除此条记录？</string>
+
+    <!-- Errors -->
+    <!-- ==AUTO== Automatically translated -->
+    <string name="error_title">请输入标题。</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="error_amount">请输入有效的正数金额。</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="error_payer">请选择付款人。</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="error_recipient">请选择与付款人不同的收款人。</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="error_participants">请至少选择一位参与者。</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="error_weight">权重必须是 0 到 100 之间的数字，最多两位小数。</string>
+
+    <!-- PDF report -->
+    <!-- ==AUTO== Automatically translated -->
+    <string name="action_open_pdf">打开 PDF 报告</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="action_more">更多选项</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="pdf_no_viewer">没有已安装的应用可以打开 PDF 文件。</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="action_share_pdf">分享 PDF 报告</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="pdf_share_title">分享报告</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="pdf_error">无法生成 PDF 报告。</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="pdf_subtitle">生成于 %1$s · 货币 %2$s</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="pdf_exchange_rate">支付以 %1$s 计，参与者以 %2$s 计：1 %1$s = %3$s %2$s</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="pdf_section_summary">按成员汇总</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="pdf_section_remaining">待完成的还款</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="pdf_section_transfers">已完成的还款</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="pdf_no_transfers">还没有还款。</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="pdf_col_member">成员</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="pdf_col_paid">已支付</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="pdf_col_share">应摊份额</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="pdf_col_sent">已还款</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="pdf_col_received">已收还款</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="pdf_col_balance">余额</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="pdf_col_date">日期</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="pdf_legend">已支付：为账本支付的支出。应摊份额：按权重应承担的支出部分。余额 = 已支付 − 应摊份额 + 已还款 − 已收还款；余额为正表示他人欠该成员，余额为负表示该成员欠他人。</string>
+
+    <!-- Settings and about -->
+    <!-- ==AUTO== Automatically translated -->
+    <string name="action_settings">设置</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="action_about">关于</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="settings_default_currency">参与者的默认货币</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="settings_default_currency_help">新建账本时为参与者和支付建议的货币。</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="settings_reopen_last">重新打开上次的账本</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="settings_reopen_last_help">PBill 启动时显示您上次打开的账本（除非已被删除）。</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="settings_pdf_icons">PDF 报告中的类别图标</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="settings_pdf_icons_help">在每笔支出标题前显示其类别图标。</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="settings_backup">备份</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="settings_export">导出账本</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="settings_export_help">将所有账本保存为一个 JSON 文件，默认位于“下载”文件夹。即使卸载 PBill，该文件也会保留。</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="settings_import">导入账本</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="settings_import_help">从导出的文件恢复账本。设备上已有的账本将被文件中的同一账本替换；其他账本保持不变。</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="import_confirm_title">导入此文件？</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="import_confirm_text">文件中的账本将连同其成员和支出替换此设备上已有的对应账本。其他账本不会改变。</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="import_invalid">此文件不是有效的 PBill 备份。未做任何更改。</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="backup_io_error">无法读取或写入该文件。</string>
+    <!-- ==AUTO== Automatically translated -->
+    <plurals name="export_done">
+        <item quantity="other">已导出 %d 个账本</item>
+    </plurals>
+    <!-- ==AUTO== Automatically translated -->
+    <plurals name="import_done">
+        <item quantity="other">已导入 %d 个账本</item>
+    </plurals>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="about_version">版本 %1$s</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="about_description">按每人的权重分摊支出（外出、度假……），让一个人可以为多人付款（一对伴侣为 2，一位成人带一个孩子为 1.5），也可以完全不付（默认或逐笔设置）。这是同类应用中常被要求却从未实现的功能。</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="about_privacy">PBill 刻意保持简单：没有广告，没有账户，不联网，不需要特殊权限，没有跟踪，也没有任何后台运行。它也不会打扰您：没有任何通知。</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="about_credits">在 Claude Code 的帮助下开发。</string>
+</resources>

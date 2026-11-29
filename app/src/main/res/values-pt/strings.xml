@@ -1,0 +1,310 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Actions -->
+    <!-- ==AUTO== Automatically translated -->
+    <string name="action_new_group">Nova conta</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="action_add_expense">Adicionar despesa</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="action_add_member">Adicionar membro</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="action_record_transfer">Registrar pagamento</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="action_mark_paid">Marcar como pago</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="action_save">Salvar</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="action_create">Criar</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="action_cancel">Cancelar</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="action_delete">Excluir</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="action_delete_group">Excluir conta</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="action_edit_group">Editar conta</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="action_back">Voltar</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="action_ok">OK</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="discard_title">Descartar alterações?</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="discard_message">Suas alterações não foram salvas.</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="action_discard">Descartar</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="action_keep_editing">Continuar editando</string>
+
+    <!-- Tabs (expense groups) -->
+    <!-- ==AUTO== Automatically translated -->
+    <string name="groups_empty">Nenhuma conta ainda. Crie uma para começar a dividir despesas.</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="press_back_again">Pressione Voltar novamente para sair</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="group_new_title">Nova conta</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="group_name">Nome da conta</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="group_payment_currency">Moeda dos pagamentos</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="group_member_currency">Moeda dos participantes</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="group_member_currency_help">Moeda do dinheiro dos participantes: os valores também são exibidos nela.</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="group_exchange_rate">Taxa de câmbio</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="group_exchange_rate_help">Alterar um valor atualiza o outro. Os valores ficam na moeda dos pagamentos: alterar a taxa não perde nada.</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="group_delete_title">Excluir esta conta?</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="group_delete_message">Todos os seus membros, despesas e pagamentos serão excluídos permanentemente.</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="group_currency_not_converted">Os valores são mantidos como estão, sem conversão.</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="group_currency_rounded">Eles serão arredondados para a precisão desta moeda.</string>
+
+    <!-- Tab screen sections -->
+    <!-- ==AUTO== Automatically translated -->
+    <string name="tab_expenses">Despesas</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="tab_balances">Saldos</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="tab_members">Membros</string>
+
+    <!-- Expenses list -->
+    <!-- ==AUTO== Automatically translated -->
+    <string name="total_spent">Total gasto: %1$s</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="expenses_empty">Nenhuma despesa ainda.</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="paid_by">Pago por %1$s · %2$s</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="transfer_label">%1$s → %2$s</string>
+
+    <!-- Balances -->
+    <!-- ==AUTO== Automatically translated -->
+    <string name="balances_header">Saldos</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="settlements_header">Reembolsos sugeridos</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="settlements_none">Todos estão quites.</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="transfers_header">Reembolsos feitos</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="transfers_none">Nenhum reembolso ainda.</string>
+
+    <!-- Members -->
+    <!-- ==AUTO== Automatically translated -->
+    <string name="members_empty">Nenhum membro ainda. Adicione as pessoas, ou famílias, que dividem as despesas.</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="member_weight">Peso %1$s</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="member_total_weight">Peso total: %1$s</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="member_new_title">Novo membro</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="member_edit_title">Editar membro</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="member_name">Nome</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="member_weight_label">Peso</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="member_weight_help">Parte das despesas: 1 para uma pessoa, 2 para um casal, 2,5 para um casal com um filho… 0 para alguém presente que não paga por padrão.</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="member_start_label">Início: %1$s</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="member_end_label">Fim: %1$s</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="member_end_none">Fim: nenhum</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="action_clear_end_date">Remover a data de fim</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="error_member_dates">A data de fim deve ser igual ou posterior à data de início.</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="error_member_name_taken">Outro membro desta conta já tem este nome.</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="member_dates_help">Novas despesas são divididas por padrão entre essas datas; as despesas já registradas não são alteradas.</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="member_period_from">a partir de %1$s</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="member_period_range">de %1$s a %2$s</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="member_in_use">Este membro é usado em despesas ou pagamentos e não pode ser excluído.</string>
+
+    <!-- Expense editor -->
+    <!-- ==AUTO== Automatically translated -->
+    <string name="expense_new_title">Nova despesa</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="expense_edit_title">Editar despesa</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="transfer_new_title">Novo pagamento</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="transfer_edit_title">Editar pagamento</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="expense_title">Título</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="expense_amount">Valor</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="expense_paid_by">Pago por</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="transfer_from">De</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="transfer_to">Para</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="transfer_currency">Moeda do reembolso</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="transfer_currency_members">%1$s (participantes)</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="transfer_currency_payment">%1$s (pagamentos)</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="expense_date">Data: %1$s</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="expense_category">Categoria</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="category_none">Nenhuma</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="category_groceries">Mercado</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="category_restaurant">Restaurante</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="category_bar">Bar e bebidas</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="category_accommodation">Hospedagem</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="category_car">Carro</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="category_fuel">Combustível/Energia</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="category_tolls">Pedágios</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="category_travel">Viagem</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="category_leisure">Lazer</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="category_housing">Moradia</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="category_bills">Contas</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="category_health">Saúde</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="category_gifts">Presentes</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="expense_split_header">Dividir entre</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="expense_split_help">Cada parte é proporcional ao peso. Os pesos são, por padrão, os dos membros e podem ser alterados apenas para esta despesa. Um membro desmarcado, assim como um peso 0, não paga nada nesta despesa.</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="expense_delete_title">Excluir este lançamento?</string>
+
+    <!-- Errors -->
+    <!-- ==AUTO== Automatically translated -->
+    <string name="error_title">Insira um título.</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="error_amount">Insira um valor positivo válido.</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="error_payer">Escolha quem pagou.</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="error_recipient">Escolha um destinatário diferente de quem pagou.</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="error_participants">Selecione pelo menos um participante.</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="error_weight">O peso deve ser um número de 0 a 100 com no máximo duas casas decimais.</string>
+
+    <!-- PDF report -->
+    <!-- ==AUTO== Automatically translated -->
+    <string name="action_open_pdf">Abrir relatório PDF</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="action_more">Mais opções</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="pdf_no_viewer">Nenhum app instalado consegue abrir arquivos PDF.</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="action_share_pdf">Compartilhar relatório PDF</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="pdf_share_title">Compartilhar o relatório</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="pdf_error">Não foi possível criar o relatório PDF.</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="pdf_subtitle">Gerado em %1$s · Moeda %2$s</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="pdf_exchange_rate">Pagamentos em %1$s, participantes em %2$s: 1 %1$s = %3$s %2$s</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="pdf_section_summary">Resumo por membro</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="pdf_section_remaining">Reembolsos pendentes</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="pdf_section_transfers">Reembolsos feitos</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="pdf_no_transfers">Nenhum reembolso ainda.</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="pdf_col_member">Membro</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="pdf_col_paid">Pago</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="pdf_col_share">Parte devida</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="pdf_col_sent">Reemb. pagos</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="pdf_col_received">Reemb. recebidos</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="pdf_col_balance">Saldo</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="pdf_col_date">Data</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="pdf_legend">Pago: despesas pagas para a conta. Parte devida: parte das despesas devida de acordo com os pesos. Saldo = pago − parte devida + reembolsos pagos − reembolsos recebidos; um saldo positivo é devido ao membro, um saldo negativo é devido pelo membro.</string>
+
+    <!-- Settings and about -->
+    <!-- ==AUTO== Automatically translated -->
+    <string name="action_settings">Configurações</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="action_about">Sobre</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="settings_default_currency">Moeda padrão dos participantes</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="settings_default_currency_help">Sugerida para os participantes e os pagamentos de uma nova conta.</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="settings_reopen_last">Reabrir a última conta</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="settings_reopen_last_help">Ao iniciar o PBill, mostra a última conta aberta, a menos que tenha sido excluída.</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="settings_pdf_icons">Ícones de categoria no relatório PDF</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="settings_pdf_icons_help">Mostra o ícone da categoria no início do título de cada despesa.</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="settings_backup">Backup</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="settings_export">Exportar as contas</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="settings_export_help">Salva todas as contas em um arquivo JSON, em Downloads por padrão. O arquivo é mantido mesmo se o PBill for desinstalado.</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="settings_import">Importar contas</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="settings_import_help">Restaura as contas de um arquivo exportado. Uma conta já presente neste aparelho é substituída pela do arquivo; as outras contas são mantidas.</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="import_confirm_title">Importar este arquivo?</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="import_confirm_text">As contas do arquivo substituirão as que já estão neste aparelho, com seus membros e despesas. As outras contas não são alteradas.</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="import_invalid">Este arquivo não é um backup válido do PBill. Nada foi alterado.</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="backup_io_error">Não foi possível ler ou gravar o arquivo.</string>
+    <!-- ==AUTO== Automatically translated -->
+    <plurals name="export_done">
+        <item quantity="one">%d conta exportada</item>
+        <item quantity="other">%d contas exportadas</item>
+        <item quantity="many">%d contas exportadas</item>
+    </plurals>
+    <!-- ==AUTO== Automatically translated -->
+    <plurals name="import_done">
+        <item quantity="one">%d conta importada</item>
+        <item quantity="other">%d contas importadas</item>
+        <item quantity="many">%d contas importadas</item>
+    </plurals>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="about_version">Versão %1$s</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="about_description">Divida despesas (em passeios, férias…) com um peso por pessoa, para que ela pague por várias (2 para um casal, 1,5 para um adulto com uma criança) ou não pague nada (por padrão ou despesa por despesa). Muito pedido em outros apps do gênero, nunca feito.</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="about_privacy">O PBill é simples de propósito: sem anúncios, sem conta de usuário, sem conexão de rede, sem permissão especial, sem rastreamento e nada rodando em segundo plano. E ele deixa você em paz: nenhuma notificação.</string>
+    <!-- ==AUTO== Automatically translated -->
+    <string name="about_credits">Desenvolvido com a ajuda do Claude Code.</string>
+</resources>
