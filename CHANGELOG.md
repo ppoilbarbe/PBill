@@ -12,6 +12,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   of its store description (automatic, pending review)
 - Store description: the list of languages is sorted alphabetically in each
   language
+- Store screenshots in every app language
+- `make store-screenshots` takes the store screenshots of every language
+  (`LOCALES="fr-FR …"` to limit them) on the emulator: restarts it, installs
+  the signed release APK, then for each language imports the example tab of
+  that language and walks through the screens (`tools/store_screenshots.py`)
+- Example tab of the store screenshots in every app language
+  (`bill-samples/`)
 
 ### Changed
 
@@ -22,6 +29,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   longer fails the build of a tag
 - CI: the text of the "Development build" pre-release gives the build date
   (GitHub keeps showing the date of its first publication)
+- Store screenshots in JPEG instead of PNG, also those of
+  `make avd-screenshot`
+- Example tabs of `bill-samples/` named after the fastlane locale
+  (`pbill-london-fr-FR.json`)
 
 ## [0.4.0] - 2026-11-28
 

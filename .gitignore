@@ -21,7 +21,7 @@ keystore.properties
 /dist/
 
 # Emulator screenshot (make avd-screenshot without NAME)
-/screenshot.png
+/screenshot.jpg
 
 # Python
 __pycache__/

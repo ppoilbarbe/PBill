@@ -498,11 +498,31 @@ avd-log: _check-emulator ## Live app logs on the emulator (Ctrl-C to quit; DEBUG
 	$(ADBE) logcat --pid=$$($(ADBE) shell pidof -s $(TARGET_ID)) -v color
 
 .PHONY: avd-screenshot
-avd-screenshot: _check-emulator ## Capture the emulator screen into screenshot.png, or the store screenshot NAME (LOCALE=en-US)
-	@out=$(if $(NAME),$(FASTLANE_DIR)/$(LOCALE)/images/phoneScreenshots/$(NAME).png,screenshot.png); \
+# JPEG, like "make store-screenshots" (same quality); a store screenshot NAME replaces the
+# PNG of the same name
+avd-screenshot: _check-emulator ## Capture the emulator screen into screenshot.jpg, or the store screenshot NAME (LOCALE=en-US)
+	@out=$(if $(NAME),$(FASTLANE_DIR)/$(LOCALE)/images/phoneScreenshots/$(NAME).jpg,screenshot.jpg); \
 	mkdir -p "$$(dirname "$$out")" && \
-	$(ADBE) exec-out screencap -p > "$$out" && \
+	$(ADBE) exec-out screencap -p | convert png:- -quality 90 "$$out" && \
+	$(if $(NAME),rm -f "$${out%.jpg}.png" && )\
 	echo "✓ $$out"
+
+# Store screenshots 1.jpg…9.jpg of every fastlane locale (or of LOCALES="fr-FR de-DE"),
+# taken by tools/store_screenshots.py: restarts the emulator, installs the signed release
+# APK, erases the app data, then for each language imports bill-samples/pbill-london-<locale>.json
+# and walks through the screens. The PDF report needs the Google Drive viewer of the image.
+.PHONY: store-screenshots
+store-screenshots: release-apk ## Restart the emulator, install the app and take the store screenshots of every language (LOCALES="fr-FR …")
+	@test -x "$(EMULATOR)" || { echo "Emulator missing. Run: make tools-install-emu"; exit 1; }
+	@if $(ADB) devices | grep -q "^emulator"; then \
+	  echo "→ Stopping the emulator…"; \
+	  $(ADBE) emu kill > /dev/null 2>&1 || true; \
+	  for i in $$(seq 1 30); do $(ADB) devices | grep -q "^emulator" || break; sleep 1; done; \
+	fi
+	@$(MAKE) --no-print-directory avd-start
+	$(ADBE) install -r $(APK_REL)
+	python3 -u tools/store_screenshots.py --adb "$(ADB)" --app-id $(APP_ID) \
+	  --fastlane-dir $(FASTLANE_DIR) --samples-dir $(SAMPLES_DIR) $(LOCALES)
 
 .PHONY: avd-wipe
 avd-wipe: ## Wipe all emulator data and restart it (cold boot)
