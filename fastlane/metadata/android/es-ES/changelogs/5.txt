@@ -1,0 +1,5 @@
+- Corregido: girar el dispositivo al editar un miembro podía pasar sus valores a otro
+- Corregido: una doble pulsación podía guardar dos veces un gasto o un reembolso
+- Corregido: un tipo de cambio o un importe absurdo bloqueaba la cuenta
+- Aviso cuando cambiar el tipo de cambio modifica los saldos
+- Nuevos idiomas: chino simplificado y portugués de Brasil

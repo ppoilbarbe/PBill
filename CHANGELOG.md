@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-28
+
 ### Added
 
 - Simplified Chinese and Brazilian Portuguese translations of the app and
@@ -33,6 +35,23 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   `make avd-screenshot`
 - Example tabs of `bill-samples/` named after the fastlane locale
   (`pbill-london-fr-FR.json`)
+- Tab currencies: a warning tells that changing the exchange rate changes the
+  balances when reimbursements are recorded in the participants' currency
+- Store description: the Android backup, when turned on, is mentioned among
+  the ways data leaves the device
+
+### Fixed
+
+- Rotating the device with the member dialog open closed it, and its values
+  then replaced those of the next member opened; the dialog now stays open.
+  Same for the date pickers
+- The member dialog scrolls, so that its dates can be reached in landscape
+- A double tap on ✓ saved a new expense or reimbursement twice, and one on
+  "Mark paid" could record the reimbursement twice
+- A double tap on a button closing a screen could also close the screen below
+- Absurd exchange rates and amounts were accepted, then the tab crashed every
+  time it was opened: they are now refused, and tabs already holding such a
+  rate can be opened again to correct it
 
 ## [0.4.0] - 2026-11-28
 

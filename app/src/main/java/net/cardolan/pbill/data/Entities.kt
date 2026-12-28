@@ -32,7 +32,8 @@ data class GroupEntity(
     val memberCurrency: String = currency,
     /**
      * Value of 1 [currency] unit in [memberCurrency] units, as plain decimal text ("1.17").
-     * Only used to show converted amounts, which are never stored: changing it loses nothing.
+     * Only used to show converted amounts, which are never stored, and to
+     * convert the reimbursements in [memberCurrency]: changing it changes their balances.
      */
     @ColumnInfo(defaultValue = "1")
     val exchangeRate: String = "1",

@@ -31,6 +31,7 @@
     <string name="group_member_currency_help">Currency of the participants\' money: amounts are also shown in it.</string>
     <string name="group_exchange_rate">Exchange rate</string>
     <string name="group_exchange_rate_help">Changing one value updates the other. Amounts stay in the payment currency: changing the rate loses nothing.</string>
+    <string name="group_rate_changes_balances">Reimbursements recorded in the participants\' currency are converted at the new rate: balances already settled may change.</string>
     <string name="group_delete_title">Delete this tab?</string>
     <string name="group_delete_message">All its members, expenses and payments will be permanently deleted.</string>
     <string name="group_currency_not_converted">Amounts are kept as they are, not converted.</string>

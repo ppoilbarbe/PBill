@@ -25,4 +25,4 @@ Der andere Vorteil: PBill ist <b>bewusst einfach</b>, ohne den üblichen Schnick
 
 <b>Datenschutz</b>
 
-Die Daten bleiben auf dem Gerät und verlassen es nur, wenn Sie selbst einen PDF-Bericht teilen oder eine Sicherung exportieren. Und PBill lässt Sie in Ruhe: keine Benachrichtigungen.
+Die Daten bleiben auf dem Gerät und verlassen es nur, wenn Sie selbst einen PDF-Bericht teilen oder eine Sicherung exportieren, oder über die Android-Sicherung, falls Sie diese auf Ihrem Gerät aktiviert haben. Und PBill lässt Sie in Ruhe: keine Benachrichtigungen.

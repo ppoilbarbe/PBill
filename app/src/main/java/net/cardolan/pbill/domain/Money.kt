@@ -9,17 +9,20 @@ import java.util.Locale
 
 /** Amounts are stored as Long values in the minor unit of the group currency (cents). */
 object Money {
+    /** Largest amount accepted, in minor units: keeps splits and totals far from overflowing. */
+    const val MAX_MINOR = 10_000_000_000_000L
+
     fun fractionDigits(currencyCode: String): Int =
         runCatching { Currency.getInstance(currencyCode).defaultFractionDigits }
             .getOrDefault(2)
             .coerceAtLeast(0)
 
-    /** Parses a user-entered amount ("12", "12.5", "12,50"); null when invalid. */
+    /** Parses a user-entered amount ("12", "12.5", "12,50"); null when invalid or above [MAX_MINOR]. */
     fun parse(text: String, currencyCode: String): Long? {
         val value = Numbers.parseDecimal(text) ?: return null
         val digits = fractionDigits(currencyCode)
         if (value.stripTrailingZeros().scale() > digits) return null
-        return runCatching { value.movePointRight(digits).longValueExact() }.getOrNull()
+        return runCatching { value.movePointRight(digits).longValueExact() }.getOrNull()?.takeIf { it <= MAX_MINOR }
     }
 
     fun format(minor: Long, currencyCode: String, locale: Locale = Locale.getDefault()): String {

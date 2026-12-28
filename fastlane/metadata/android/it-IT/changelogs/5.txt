@@ -1,0 +1,5 @@
+- Corretto: ruotare il dispositivo modificando un membro poteva riportarne i valori su un altro
+- Corretto: un doppio tocco poteva salvare due volte una spesa o un rimborso
+- Corretto: un tasso di cambio o un importo assurdo mandava in crash il conto
+- Avviso quando la modifica del tasso cambia i saldi
+- Nuove lingue: cinese semplificato e portoghese brasiliano

@@ -1,0 +1,5 @@
+- Corrigido: girar o aparelho ao editar um membro podia passar os valores dele para outro
+- Corrigido: um toque duplo podia salvar duas vezes uma despesa ou um reembolso
+- Corrigido: uma taxa de câmbio ou um valor absurdo fazia a conta travar
+- Aviso quando a alteração da taxa muda os saldos
+- Novos idiomas: chinês simplificado e português do Brasil

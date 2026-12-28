@@ -56,6 +56,8 @@
     <!-- ==AUTO== Automatically translated -->
     <string name="group_exchange_rate_help">Alterar um valor atualiza o outro. Os valores ficam na moeda dos pagamentos: alterar a taxa não perde nada.</string>
     <!-- ==AUTO== Automatically translated -->
+    <string name="group_rate_changes_balances">Os reembolsos registrados na moeda dos participantes são convertidos pela nova taxa: saldos já quitados podem mudar.</string>
+    <!-- ==AUTO== Automatically translated -->
     <string name="group_delete_title">Excluir esta conta?</string>
     <!-- ==AUTO== Automatically translated -->
     <string name="group_delete_message">Todos os seus membros, despesas e pagamentos serão excluídos permanentemente.</string>

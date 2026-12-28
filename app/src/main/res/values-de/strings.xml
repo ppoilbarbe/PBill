@@ -56,6 +56,8 @@
     <!-- ==AUTO== Automatically translated -->
     <string name="group_exchange_rate_help">Wird ein Wert geändert, passt sich der andere an. Die Beträge bleiben in der Zahlungswährung: Eine Kursänderung geht ohne Verlust.</string>
     <!-- ==AUTO== Automatically translated -->
+    <string name="group_rate_changes_balances">In der Währung der Teilnehmer erfasste Rückzahlungen werden zum neuen Kurs umgerechnet: Bereits ausgeglichene Salden können sich ändern.</string>
+    <!-- ==AUTO== Automatically translated -->
     <string name="group_delete_title">Diese Abrechnung löschen?</string>
     <!-- ==AUTO== Automatically translated -->
     <string name="group_delete_message">Alle Mitglieder, Ausgaben und Zahlungen werden endgültig gelöscht.</string>

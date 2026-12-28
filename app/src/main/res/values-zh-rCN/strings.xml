@@ -56,6 +56,8 @@
     <!-- ==AUTO== Automatically translated -->
     <string name="group_exchange_rate_help">修改其中一个值会同时更新另一个。金额始终以支付货币保存：修改汇率不会丢失任何数据。</string>
     <!-- ==AUTO== Automatically translated -->
+    <string name="group_rate_changes_balances">以参与者货币记录的还款将按新汇率换算：已结清的余额可能会发生变化。</string>
+    <!-- ==AUTO== Automatically translated -->
     <string name="group_delete_title">删除此账本？</string>
     <!-- ==AUTO== Automatically translated -->
     <string name="group_delete_message">其所有成员、支出和还款都将被永久删除。</string>

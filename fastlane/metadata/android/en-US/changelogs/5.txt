@@ -1,0 +1,5 @@
+- Fixed: rotating the device while editing a member could put their values into another member
+- Fixed: a double tap could save an expense or a reimbursement twice
+- Fixed: an absurd exchange rate or amount made the tab crash
+- Warning when changing the exchange rate affects the balances
+- New languages: Simplified Chinese and Brazilian Portuguese

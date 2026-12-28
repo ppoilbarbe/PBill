@@ -1,6 +1,7 @@
 package net.cardolan.pbill.domain
 
 import java.math.BigDecimal
+import java.math.BigInteger
 import java.math.MathContext
 import java.math.RoundingMode
 import java.text.DecimalFormatSymbols
@@ -23,7 +24,7 @@ data class TabCurrencies(val payment: String, val members: String, val rate: Big
             .multiply(rate)
             .setScale(Money.fractionDigits(members), RoundingMode.HALF_UP)
             .unscaledValue()
-            .longValueExact()
+            .toLongSaturated()
     }
 
     /** Amount in [members] (minor unit) converted to the minor unit of [payment], rounded half up. */
@@ -32,7 +33,7 @@ data class TabCurrencies(val payment: String, val members: String, val rate: Big
         return BigDecimal.valueOf(memberMinor, Money.fractionDigits(members))
             .divide(rate, Money.fractionDigits(payment), RoundingMode.HALF_UP)
             .unscaledValue()
-            .longValueExact()
+            .toLongSaturated()
     }
 
     /** Stored amount, in [members] when [inMembers], else in [payment], as an amount in [payment]. */
@@ -84,13 +85,27 @@ data class TabCurrencies(val payment: String, val members: String, val rate: Big
     }
 }
 
+/**
+ * Conversions must never throw, or the tab could no longer be opened: an amount too large for a
+ * Long (absurd rate stored by an older version or imported) becomes the largest one.
+ */
+private fun BigInteger.toLongSaturated(): Long = when {
+    bitLength() < Long.SIZE_BITS -> toLong()
+    signum() < 0 -> -Long.MAX_VALUE
+    else -> Long.MAX_VALUE
+}
+
 /** Exchange rates, as entered by the user and as stored (plain decimal text, "1.17"). */
 object ExchangeRate {
     /** Significant digits kept when a rate is computed as the inverse of the other. */
     private val PRECISION = MathContext(6, RoundingMode.HALF_UP)
 
-    /** Parses a user-entered rate ("1.17", "1,17"); null unless strictly positive. */
-    fun parse(text: String): BigDecimal? = Numbers.parseDecimal(text)?.takeIf { it.signum() > 0 }
+    /** Largest rate accepted, far above any real one; the smallest is its inverse. */
+    private val MAX = BigDecimal("1000000000")
+    private val MIN = BigDecimal("0.000000001")
+
+    /** Parses a user-entered rate ("1.17", "1,17"); null unless between [MIN] and [MAX]. */
+    fun parse(text: String): BigDecimal? = Numbers.parseDecimal(text)?.takeIf { it in MIN..MAX }
 
     /** Reads a stored rate; null when invalid. */
     fun fromStorage(text: String): BigDecimal? = text.toBigDecimalOrNull()?.takeIf { it.signum() > 0 }

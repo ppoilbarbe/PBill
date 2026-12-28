@@ -36,6 +36,7 @@ fun PBillNavHost(repository: Repository, settings: Settings) {
         }
     }
 
+    // Screens close by route: a second tap during the closing animation does not close the one below
     NavHost(navController, startDestination = ROUTE_GROUPS) {
         composable(ROUTE_GROUPS) {
             GroupsScreen(
@@ -47,10 +48,10 @@ fun PBillNavHost(repository: Repository, settings: Settings) {
             )
         }
         composable(ROUTE_SETTINGS) {
-            SettingsScreen(repository, settings, onBack = { navController.popBackStack() })
+            SettingsScreen(repository, settings, onBack = { navController.popBackStack(ROUTE_SETTINGS, inclusive = true) })
         }
         composable(ROUTE_ABOUT) {
-            AboutScreen(onBack = { navController.popBackStack() })
+            AboutScreen(onBack = { navController.popBackStack(ROUTE_ABOUT, inclusive = true) })
         }
         composable(ROUTE_GROUP) { entry ->
             val groupId = entry.arguments?.getString("groupId").orEmpty()
@@ -86,7 +87,7 @@ fun PBillNavHost(repository: Repository, settings: Settings) {
                 groupId = args?.getString("groupId").orEmpty(),
                 expenseId = args?.getString("expenseId"),
                 kind = args?.getString("kind") ?: ExpenseKind.EXPENSE,
-                onDone = { navController.popBackStack() },
+                onDone = { navController.popBackStack(ROUTE_EXPENSE, inclusive = true) },
             )
         }
     }

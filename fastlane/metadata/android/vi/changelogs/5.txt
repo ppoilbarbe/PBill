@@ -1,0 +1,5 @@
+- Đã sửa: xoay thiết bị khi đang sửa một thành viên có thể đưa dữ liệu của họ sang thành viên khác
+- Đã sửa: nhấn đúp có thể lưu một khoản chi hoặc hoàn tiền hai lần
+- Đã sửa: tỷ giá hoặc số tiền vô lý làm sổ bị lỗi và đóng ứng dụng
+- Cảnh báo khi đổi tỷ giá làm thay đổi số dư
+- Ngôn ngữ mới: tiếng Trung giản thể và tiếng Bồ Đào Nha (Brazil)

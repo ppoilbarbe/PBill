@@ -56,6 +56,8 @@
     <!-- ==AUTO== Automatically translated -->
     <string name="group_exchange_rate_help">Modificando un valore si aggiorna l’altro. Gli importi restano nella valuta dei pagamenti: cambiare il tasso non fa perdere nulla.</string>
     <!-- ==AUTO== Automatically translated -->
+    <string name="group_rate_changes_balances">I rimborsi registrati nella valuta dei partecipanti vengono convertiti al nuovo tasso: i saldi già pareggiati possono cambiare.</string>
+    <!-- ==AUTO== Automatically translated -->
     <string name="group_delete_title">Eliminare questo conto?</string>
     <!-- ==AUTO== Automatically translated -->
     <string name="group_delete_message">Tutti i suoi membri, spese e pagamenti verranno eliminati definitivamente.</string>

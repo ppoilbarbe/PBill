@@ -25,4 +25,4 @@ The other advantage is that PBill is <b>deliberately simple</b>, without the usu
 
 <b>Privacy</b>
 
-The data stays on the device and only leaves it when you share a PDF report or export a backup yourself. And PBill leaves you alone: no notifications.
+The data stays on the device and only leaves it when you share a PDF report or export a backup yourself, or through the Android backup if you have turned it on for your device. And PBill leaves you alone: no notifications.

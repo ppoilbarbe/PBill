@@ -14,7 +14,9 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
@@ -53,6 +55,7 @@ import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -84,8 +87,8 @@ private const val TAB_EXPENSES = 0
 private const val TAB_BALANCES = 1
 private const val TAB_MEMBERS = 2
 
-/** Member dialog target: null member means a new one. */
-private data class MemberDialogTarget(val member: MemberEntity?)
+/** Target of the member dialog to add a member, instead of the id of an existing one. */
+private const val NEW_MEMBER = ""
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -99,7 +102,9 @@ fun GroupScreen(
     val viewModel = rememberViewModel(key = "group-$groupId") { GroupViewModel(repository, groupId) }
     val state by viewModel.state.collectAsStateWithLifecycle()
     var tab by rememberSaveable { mutableIntStateOf(TAB_EXPENSES) }
-    var memberDialog by remember { mutableStateOf<MemberDialogTarget?>(null) }
+    // Id of the member being edited, NEW_MEMBER, or null when closed. Saved like the fields of
+    // the dialog: closing it on rotation would leave its fields to the next member opened.
+    var memberDialog by rememberSaveable { mutableStateOf<String?>(null) }
     var confirmDeleteGroup by remember { mutableStateOf(false) }
     var editGroup by rememberSaveable { mutableStateOf(false) }
     var menuOpen by remember { mutableStateOf(false) }
@@ -129,7 +134,7 @@ fun GroupScreen(
                         TAB_EXPENSES -> R.string.action_add_expense to {
                             if (state.members.isEmpty()) {
                                 tab = TAB_MEMBERS
-                                memberDialog = MemberDialogTarget(null)
+                                memberDialog = NEW_MEMBER
                             } else {
                                 onEditExpense(null, ExpenseKind.EXPENSE)
                             }
@@ -139,7 +144,7 @@ fun GroupScreen(
                         } else {
                             null
                         }
-                        else -> R.string.action_add_member to { memberDialog = MemberDialogTarget(null) }
+                        else -> R.string.action_add_member to { memberDialog = NEW_MEMBER }
                     }
                     add?.let { (label, action) ->
                         IconButton(onClick = action) { Icon(Icons.Default.Add, stringResource(label)) }
@@ -207,27 +212,32 @@ fun GroupScreen(
                 TAB_BALANCES -> BalancesTab(state, currencies, viewModel::recordSettlement) {
                     onEditExpense(it.expense.id, it.expense.kind)
                 }
-                TAB_MEMBERS -> MembersTab(state) { memberDialog = MemberDialogTarget(it) }
+                TAB_MEMBERS -> MembersTab(state) { memberDialog = it.id }
             }
         }
     }
 
     memberDialog?.let { target ->
-        MemberDialog(
-            member = target.member,
-            otherNames = state.members.filter { it.id != target.member?.id }.map { it.name },
-            onDismiss = { memberDialog = null },
-            onSave = { name, weight, startDate, endDate ->
-                viewModel.saveMember(target.member, name, weight, startDate, endDate)
-                memberDialog = null
-            },
-            onDelete = { member ->
-                memberDialog = null
-                viewModel.deleteMember(member) { deleted ->
-                    if (!deleted) scope.launch { snackbar.showSnackbar(context.getString(R.string.member_in_use)) }
-                }
-            },
-        )
+        val member = state.members.firstOrNull { it.id == target }
+        // Nothing to edit if the member no longer exists
+        if (member == null && target != NEW_MEMBER) return@let
+        key(target) {
+            MemberDialog(
+                member = member,
+                otherNames = state.members.filter { it.id != target }.map { it.name },
+                onDismiss = { memberDialog = null },
+                onSave = { name, weight, startDate, endDate ->
+                    viewModel.saveMember(member, name, weight, startDate, endDate)
+                    memberDialog = null
+                },
+                onDelete = {
+                    memberDialog = null
+                    viewModel.deleteMember(it) { deleted ->
+                        if (!deleted) scope.launch { snackbar.showSnackbar(context.getString(R.string.member_in_use)) }
+                    }
+                },
+            )
+        }
     }
 
     if (editGroup) {
@@ -237,6 +247,7 @@ fun GroupScreen(
             initialName = group.name,
             initialCurrencies = currencies,
             hasAmounts = state.expenses.isNotEmpty(),
+            hasConvertedTransfers = state.expenses.any { it.expense.inMemberCurrency },
             onDismiss = { editGroup = false },
             onConfirm = { name, newCurrencies ->
                 editGroup = false
@@ -426,7 +437,7 @@ private fun MemberDialog(
     // A new member takes part from the day they are added
     var startDate by rememberSaveable { mutableStateOf(member?.startDate ?: Dates.todayUtcMillis()) }
     var endDate by rememberSaveable { mutableStateOf(member?.endDate) }
-    var picking by remember { mutableStateOf<MemberDate?>(null) }
+    var picking by rememberSaveable { mutableStateOf<MemberDate?>(null) }
     val periodValid = Participation.isValidPeriod(startDate, endDate)
     val nameTaken = MemberNames.isTaken(name, otherNames)
     val modified = name != member?.name.orEmpty() ||
@@ -444,7 +455,7 @@ private fun MemberDialog(
         onDismissRequest = { if (modified) confirmDiscard = true else onDismiss() },
         title = { Text(stringResource(if (member == null) R.string.member_new_title else R.string.member_edit_title)) },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedTextField(
                     value = name,
                     onValueChange = { name = it },
@@ -515,9 +526,12 @@ private fun MemberDialog(
     )
 
     picking?.let { which ->
-        val pickerState = rememberDatePickerState(
-            initialSelectedDateMillis = if (which == MemberDate.START) startDate else endDate ?: startDate,
-        )
+        // The picker state is saved too: each date needs its own
+        val pickerState = key(which) {
+            rememberDatePickerState(
+                initialSelectedDateMillis = if (which == MemberDate.START) startDate else endDate ?: startDate,
+            )
+        }
         DatePickerDialog(
             onDismissRequest = { picking = null },
             confirmButton = {

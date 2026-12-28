@@ -106,6 +106,9 @@ class ExpenseEditViewModel(
 
     private var createdAt: Long? = null
 
+    /** Set by the first valid save, or the deletion: a double tap must not write again. */
+    private var submitted = false
+
     init {
         viewModelScope.launch { load() }
     }
@@ -192,6 +195,7 @@ class ExpenseEditViewModel(
         }
 
     fun save() {
+        if (submitted) return
         val s = _state.value
         val isTransfer = s.kind == ExpenseKind.TRANSFER
         val error = when {
@@ -207,6 +211,7 @@ class ExpenseEditViewModel(
             _state.update { it.copy(error = error) }
             return
         }
+        submitted = true
         val id = expenseId ?: Repository.newId()
         val shares = if (isTransfer) {
             listOf(ShareEntity(id, s.recipientId!!, Weight.ONE))
@@ -234,6 +239,8 @@ class ExpenseEditViewModel(
 
     fun delete() {
         val id = expenseId ?: return
+        if (submitted) return
+        submitted = true
         viewModelScope.launch {
             repository.deleteExpense(id)
             _state.update { it.copy(done = true) }

@@ -35,6 +35,7 @@
     <string name="group_member_currency_help">Devise de l’argent des participants&#160;: les montants y sont aussi affichés.</string>
     <string name="group_exchange_rate">Taux de change</string>
     <string name="group_exchange_rate_help">Modifier une valeur met l’autre à jour. Les montants restent dans la devise des paiements&#160;: changer le taux ne fait rien perdre.</string>
+    <string name="group_rate_changes_balances">Les remboursements enregistrés dans la devise des participants sont convertis au nouveau taux&#160;: des comptes déjà soldés peuvent changer.</string>
     <string name="group_delete_title">Supprimer cette ardoise&#8239;?</string>
     <string name="group_delete_message">Tous ses membres, dépenses et remboursements seront définitivement supprimés.</string>
     <!-- ==AUTO== Automatically translated -->

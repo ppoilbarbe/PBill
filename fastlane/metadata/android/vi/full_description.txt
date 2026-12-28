@@ -25,4 +25,4 @@ Tính năng này thường được yêu cầu ở các ứng dụng cùng loạ
 
 <b>Quyền riêng tư</b>
 
-Dữ liệu ở lại trên thiết bị và chỉ rời khỏi đó khi bạn tự chia sẻ báo cáo PDF hoặc xuất bản sao lưu. Và PBill để bạn yên: không có thông báo nào.
+Dữ liệu ở lại trên thiết bị và chỉ rời khỏi đó khi bạn tự chia sẻ báo cáo PDF hoặc xuất bản sao lưu, hoặc qua tính năng sao lưu của Android nếu bạn đã bật trên thiết bị. Và PBill để bạn yên: không có thông báo nào.

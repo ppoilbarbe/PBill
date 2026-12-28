@@ -56,6 +56,8 @@
     <!-- ==AUTO== Automatically translated -->
     <string name="group_exchange_rate_help">Thay đổi một giá trị sẽ cập nhật giá trị kia. Số tiền vẫn được lưu bằng tiền tệ thanh toán: đổi tỷ giá không làm mất dữ liệu.</string>
     <!-- ==AUTO== Automatically translated -->
+    <string name="group_rate_changes_balances">Các khoản hoàn trả được ghi bằng tiền tệ của người tham gia sẽ được quy đổi theo tỷ giá mới: số dư đã thanh toán xong có thể thay đổi.</string>
+    <!-- ==AUTO== Automatically translated -->
     <string name="group_delete_title">Xóa sổ chi tiêu này?</string>
     <!-- ==AUTO== Automatically translated -->
     <string name="group_delete_message">Tất cả thành viên, khoản chi và khoản thanh toán của sổ sẽ bị xóa vĩnh viễn.</string>

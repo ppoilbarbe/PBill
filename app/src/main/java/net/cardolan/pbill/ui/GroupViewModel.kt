@@ -9,6 +9,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -116,12 +117,18 @@ class GroupViewModel(private val repository: Repository, private val groupId: St
         viewModelScope.launch { onResult(repository.deleteMember(member.id)) }
     }
 
+    /** Whether a reimbursement is being recorded, until it shows in [state]. */
+    private var recording = false
+
     /**
      * Records a suggested reimbursement as a transfer, in the participants' currency when it
-     * differs from the payment one (when the converted amount settles it exactly).
+     * differs from the payment one (when the converted amount settles it exactly). Ignored when it is no longer suggested or
+     * still being recorded: a double tap must not record it twice.
      */
     fun recordSettlement(settlement: SettlementRow) {
+        if (recording || settlement !in state.value.settlements) return
         val currencies = state.value.group?.currencies ?: return
+        recording = true
         val inMembers = if (currencies.isSingle) null else currencies.exactMembersAmount(settlement.amount)
         viewModelScope.launch {
             val id = Repository.newId()
@@ -139,6 +146,9 @@ class GroupViewModel(private val repository: Repository, private val groupId: St
                 ),
                 listOf(ShareEntity(id, settlement.to.id, Weight.ONE)),
             )
+            // The entry and its share may show one after the other
+            state.first { s -> s.expenses.any { it.expense.id == id && it.recipientName != null } }
+            recording = false
         }
     }
 

@@ -56,6 +56,8 @@
     <!-- ==AUTO== Automatically translated -->
     <string name="group_exchange_rate_help">Изменение одного значения обновляет другое. Суммы хранятся в валюте платежей: при изменении курса ничего не теряется.</string>
     <!-- ==AUTO== Automatically translated -->
+    <string name="group_rate_changes_balances">Возвраты, записанные в валюте участников, пересчитываются по новому курсу: уже погашенные балансы могут измениться.</string>
+    <!-- ==AUTO== Automatically translated -->
     <string name="group_delete_title">Удалить этот счёт?</string>
     <!-- ==AUTO== Automatically translated -->
     <string name="group_delete_message">Все его участники, расходы и платежи будут удалены безвозвратно.</string>

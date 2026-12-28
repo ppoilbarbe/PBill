@@ -79,6 +79,31 @@ class TabCurrenciesTest {
     }
 
     @Test
+    fun absurdRatesAreRefused() {
+        assertNull(ExchangeRate.parse("1250000000000000000"))
+        assertNull(ExchangeRate.parse("0.0000000001"))
+        assertEquals(BigDecimal("1000000000"), ExchangeRate.parse("1000000000"))
+        assertEquals(BigDecimal("0.000000001"), ExchangeRate.parse("0.000000001"))
+        assertEquals(BigDecimal("4500000"), ExchangeRate.parse("4500000")) // KWD → IRR
+    }
+
+    @Test
+    fun conversionsWithAnAbsurdStoredRateDoNotThrow() {
+        val huge = TabCurrencies("GBP", "EUR", BigDecimal("1250000000000000000"))
+        assertEquals(Long.MAX_VALUE, huge.toMembers(1_250L))
+        assertEquals(-Long.MAX_VALUE, huge.toMembers(-1_250L))
+        huge.format(1_250L, locale = Locale.US)
+        huge.exactMembersAmount(1_250L)
+        assertEquals(Long.MAX_VALUE, TabCurrencies("GBP", "EUR", BigDecimal("1E-30")).toPayment(1_250L))
+    }
+
+    @Test
+    fun absurdAmountsAreRefused() {
+        assertEquals(Money.MAX_MINOR, Money.parse("100000000000", "EUR"))
+        assertNull(Money.parse("100000000000.01", "EUR"))
+    }
+
+    @Test
     fun storedRatesAreRead() {
         assertEquals(BigDecimal("1.17"), ExchangeRate.fromStorage("1.17"))
         assertNull(ExchangeRate.fromStorage("0"))

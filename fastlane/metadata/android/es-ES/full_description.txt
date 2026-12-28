@@ -25,4 +25,4 @@ La otra ventaja es que PBill es <b>sencilla a propósito</b>, sin todos los ador
 
 <b>Privacidad</b>
 
-Los datos se quedan en el dispositivo y solo salen de él cuando compartes tú mismo un informe PDF o exportas una copia de seguridad. Y PBill te deja tranquilo: ninguna notificación.
+Los datos se quedan en el dispositivo y solo salen de él cuando compartes tú mismo un informe PDF o exportas una copia de seguridad, o mediante la copia de seguridad de Android si la has activado en tu dispositivo. Y PBill te deja tranquilo: ninguna notificación.

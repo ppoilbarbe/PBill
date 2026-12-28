@@ -56,6 +56,8 @@
     <!-- ==AUTO== Automatically translated -->
     <string name="group_exchange_rate_help">Al cambiar un valor se actualiza el otro. Los importes se quedan en la moneda de los pagos: cambiar el tipo no hace perder nada.</string>
     <!-- ==AUTO== Automatically translated -->
+    <string name="group_rate_changes_balances">Los reembolsos registrados en la moneda de los participantes se convierten al nuevo tipo: los saldos ya liquidados pueden cambiar.</string>
+    <!-- ==AUTO== Automatically translated -->
     <string name="group_delete_title">¿Eliminar esta cuenta?</string>
     <!-- ==AUTO== Automatically translated -->
     <string name="group_delete_message">Todos sus miembros, gastos y pagos se eliminarán definitivamente.</string>

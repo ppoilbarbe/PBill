@@ -61,8 +61,8 @@ part of the expenses, reimbursements between members.
 - **Languages**: Chinese (Simplified), English, French, German, Italian,
   Portuguese (Brazil), Russian, Spanish, Vietnamese.
 - **Privacy**: the data stays on the device, and only leaves it in the PDF
-  reports and backups you share or export yourself (see the
-  [privacy policy](PRIVACY.md)).
+  reports and backups you share or export yourself, or through the Android
+  backup if you have turned it on (see the [privacy policy](PRIVACY.md)).
 - **No notifications**: PBill leaves you alone.
 
 ## Requirements

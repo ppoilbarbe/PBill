@@ -1,0 +1,5 @@
+- Behoben: Drehen des Geräts beim Bearbeiten eines Mitglieds konnte dessen Werte auf ein anderes übertragen
+- Behoben: Doppeltes Tippen konnte eine Ausgabe oder Rückzahlung zweimal speichern
+- Behoben: Ein absurder Wechselkurs oder Betrag brachte die Abrechnung zum Absturz
+- Warnung, wenn eine Kursänderung die Salden verändert
+- Neue Sprachen: vereinfachtes Chinesisch und brasilianisches Portugiesisch

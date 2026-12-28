@@ -34,7 +34,8 @@ import net.cardolan.pbill.domain.TabCurrencies
  *
  * When editing ([hasAmounts] tells whether the tab holds amounts), changing the payment
  * currency shows that amounts are not converted, and that they get rounded when the new
- * currency has fewer decimals.
+ * currency has fewer decimals. When it holds reimbursements in the participants' currency
+ * ([hasConvertedTransfers]), changing the rate shows that their value, so the balances, change.
  */
 @Composable
 fun GroupDialog(
@@ -45,6 +46,7 @@ fun GroupDialog(
     onDismiss: () -> Unit,
     onConfirm: (name: String, currencies: TabCurrencies) -> Unit,
     hasAmounts: Boolean = false,
+    hasConvertedTransfers: Boolean = false,
 ) {
     val initialRate = remember { ExchangeRate.toInput(initialCurrencies.rate) }
     val initialInverse = remember { ExchangeRate.toInput(ExchangeRate.inverse(initialCurrencies.rate)) }
@@ -58,6 +60,11 @@ fun GroupDialog(
     val initialCurrency = initialCurrencies.payment
     val currencyChanged = hasAmounts && currency != initialCurrency
     val rounded = currencyChanged && Money.fractionDigits(currency) < Money.fractionDigits(initialCurrency)
+    val rateChanged = if (single || initialCurrencies.isSingle) {
+        single != initialCurrencies.isSingle
+    } else {
+        rate != null && rate.compareTo(initialCurrencies.rate) != 0
+    }
     val modified = name != initialName || currency != initialCurrency ||
         memberCurrency != initialCurrencies.members || (!single && rateText != initialRate)
     var confirmDiscard by remember { mutableStateOf(false) }
@@ -139,6 +146,14 @@ fun GroupDialog(
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(top = 4.dp),
+                    )
+                }
+                if (hasConvertedTransfers && rateChanged) {
+                    Text(
+                        stringResource(R.string.group_rate_changes_balances),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.error,
+                        modifier = Modifier.padding(top = 8.dp),
                     )
                 }
             }

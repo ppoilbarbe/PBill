@@ -1,0 +1,5 @@
+- Corrigé : tourner l’appareil pendant la modification d’un membre pouvait reporter ses valeurs sur un autre
+- Corrigé : un double appui pouvait enregistrer deux fois une dépense ou un remboursement
+- Corrigé : un taux de change ou un montant absurde faisait planter l’ardoise
+- Avertissement quand un changement de taux modifie les soldes
+- Nouvelles langues : chinois simplifié et portugais du Brésil
